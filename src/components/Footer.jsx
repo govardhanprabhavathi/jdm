@@ -1,23 +1,12 @@
-import { useState } from 'react';
 import { FOOTER_COLUMNS } from '../data/jdmContent';
 
 export function Footer() {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
-
   return (
     <footer className="relative bg-white overflow-hidden pt-16 sm:pt-24 border-t border-[#E4E6EF]">
       {/* Top White Editorial Section — Exact Altura Reference Layout */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pb-16 sm:pb-24">
         <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-16">
-          {/* Left Brand + Subscribe Form */}
+          {/* Left Brand */}
           <div className="max-w-[320px] space-y-4">
             <a
               href="#home"
@@ -39,33 +28,6 @@ export function Footer() {
             <p className="text-[13.5px] leading-[1.55] text-[#5B617A]">
               Advanced surface finishing &amp; protective coating solutions engineered for precision.
             </p>
-
-            {subscribed ? (
-              <div className="pt-1 text-[13px] font-medium text-[#2B44E7]">
-                Subscribed — thank you for connecting with JDM Aerospace.
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="pt-2 flex items-stretch w-full max-w-[310px]"
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  aria-label="Work email address"
-                  className="min-w-0 flex-1 bg-white border border-[#E4E6EF] border-r-0 px-3.5 py-2.5 text-[13px] text-[#0B0F1A] placeholder:text-[#8E94AB] focus:outline-none focus:border-[#2B44E7] rounded-l-[2px]"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#0B0F1A] hover:bg-[#18289A] text-white text-[13px] font-medium px-5 py-2.5 transition-colors shrink-0 cursor-pointer rounded-r-[2px]"
-                >
-                  Subscribe
-                </button>
-              </form>
-            )}
           </div>
 
           {/* Right 4 Link Columns */}
