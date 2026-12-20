@@ -93,24 +93,36 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Atmospheric Blue-to-Navy Horizon + Monumental White Wordmark */}
-      <div className="relative w-full pt-28 sm:pt-48 overflow-hidden select-none">
+      {/* Bottom Atmospheric White-to-Cerulean-to-Obsidian Sweep + Monumental JDM | AEROSPACE */}
+      <div className="relative w-full pt-36 sm:pt-60 pb-3 sm:pb-4 overflow-hidden select-none">
         <div
           className="absolute inset-0 pointer-events-none"
           aria-hidden="true"
           style={{
             background: `
-              radial-gradient(62% 84% at 14% 105%, #020817 0%, #071930 42%, rgba(11, 37, 69, 0.72) 65%, rgba(255, 255, 255, 0) 92%),
-              radial-gradient(58% 92% at 54% 98%, #1d70b8 0%, #009fe3 36%, rgba(125, 211, 252, 0.48) 64%, rgba(255, 255, 255, 0) 90%),
-              radial-gradient(54% 82% at 88% 105%, #03152c 0%, #0b2545 45%, rgba(0, 159, 227, 0.36) 68%, rgba(255, 255, 255, 0) 92%)
+              linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 12%, rgba(255, 255, 255, 0) 38%),
+              radial-gradient(62% 52% at 86% 14%, #ffffff 0%, rgba(255, 255, 255, 0.92) 42%, rgba(255, 255, 255, 0) 78%),
+              radial-gradient(56% 58% at 14% 96%, #01040c 0%, #040d21 38%, rgba(8, 28, 66, 0.65) 66%, rgba(255, 255, 255, 0) 92%),
+              radial-gradient(48% 58% at 88% 96%, #05183c 0%, #0f3d85 45%, rgba(62, 132, 212, 0.45) 76%, rgba(255, 255, 255, 0) 96%),
+              radial-gradient(66% 54% at 12% 68%, rgba(92, 152, 222, 0.88) 0%, rgba(40, 102, 186, 0.72) 44%, rgba(255, 255, 255, 0) 86%),
+              radial-gradient(62% 58% at 54% 84%, rgba(22, 74, 152, 0.92) 0%, rgba(65, 136, 214, 0.7) 48%, rgba(255, 255, 255, 0) 88%),
+              linear-gradient(194deg, #ffffff 0%, #ffffff 34%, #cfe3f9 50%, #4d8fd9 67%, #0f3673 84%, #020612 100%)
             `,
           }}
         />
 
-        {/* Single-line Monumental White Wordmark */}
-        <div className="relative z-10 max-w-6xl mx-auto px-3 sm:px-8 flex flex-col items-center">
-          <div className="w-full text-center whitespace-nowrap font-display font-extrabold tracking-[-0.045em] leading-[0.82] text-white text-[clamp(2.1rem,10.5vw,9.1rem)] translate-y-[0.12em]">
-            JDM Aerospace
+        {/* Monumental "JDM" + Vertical "AEROSPACE" Line Beside It */}
+        <div className="relative z-10 max-w-6xl mx-auto px-3 sm:px-8 flex items-center justify-center">
+          <div className="inline-flex items-center justify-center gap-2 sm:gap-5">
+            <span className="font-display font-extrabold tracking-[-0.055em] leading-[0.78] text-white text-[clamp(6.8rem,28vw,20.5rem)]">
+              JDM
+            </span>
+            <span
+              className="font-display font-bold uppercase text-white tracking-[0.2em] sm:tracking-[0.23em] leading-none text-[clamp(0.7rem,2.4vw,1.85rem)] border-l border-white/40 pl-2 sm:pl-4 py-1"
+              style={{ writingMode: 'vertical-rl' }}
+            >
+              Aerospace
+            </span>
           </div>
         </div>
       </div>
