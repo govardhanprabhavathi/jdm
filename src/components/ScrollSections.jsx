@@ -55,7 +55,7 @@ export function HeroAndAboutStage() {
       {/* ================================================================= */}
       <section
         id="home"
-        className="relative bg-[#050817] text-white pt-20 sm:pt-28 pb-4 sm:pb-12 min-h-[100svh] flex flex-col justify-between sm:rounded-b-[40px] overflow-hidden"
+        className="relative bg-[#050817] text-white pt-18 sm:pt-28 pb-4 sm:pb-12 max-sm:h-[100svh] sm:min-h-[100svh] flex flex-col justify-between sm:rounded-b-[40px] overflow-hidden"
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -74,14 +74,14 @@ export function HeroAndAboutStage() {
                 <span>[ EST. 2016 • ISO 9001:2015 ]</span>
                 <span className="sm:hidden text-white/80">[ PEENYA ]</span>
               </div>
-              <h1 className="font-display text-[34px] min-[390px]:text-[38px] sm:text-[46px] lg:text-[56px] font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white">
+              <h1 className="font-display text-[32px] min-[390px]:text-[36px] sm:text-[46px] lg:text-[56px] font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white">
                 Advanced
                 <br />
                 Surface
                 <br />
                 Finishing
               </h1>
-              <p className="lg:hidden text-[11.5px] min-[390px]:text-[12.5px] sm:text-sm text-white/85 leading-snug sm:leading-relaxed max-w-[330px] sm:max-w-xs pt-0.5">
+              <p className="lg:hidden text-[11px] min-[390px]:text-[12px] sm:text-sm text-white/85 leading-snug sm:leading-relaxed max-w-[300px] sm:max-w-xs pt-0.5">
                 Abrasive blasting, liquid spray painting, thermal metallization &amp; fluoropolymer coatings across 3 units in Peenya.
               </p>
             </div>
@@ -104,7 +104,7 @@ export function HeroAndAboutStage() {
           </div>
 
           {/* Mobile Mid-Left 2x2 Bento Spec Grid Beside Larger Right-Side 3D Gun */}
-          <div className="sm:hidden relative z-30 mix-blend-difference w-[43%] min-[390px]:w-[45%] my-auto py-1">
+          <div className="sm:hidden relative z-30 mix-blend-difference w-[41%] min-[390px]:w-[42%] my-auto py-1">
             <div className="grid grid-cols-2 gap-1.5">
               {HERO_MOBILE_SPECS.map((item) => (
                 <div
@@ -124,10 +124,9 @@ export function HeroAndAboutStage() {
         </div>
 
         {/* Continuous Brushed-Metallic Rolling Sector Strip (slim ~2/3 height):
-            - Desktop/Tablet (z-10): Sits cleanly in the middle row BEHIND the 3D spray brush (z-20)
-            - Mobile (z-30): Inside the Hero directly UNDER the larger 3D spray brush, clipping bottom ~30% & pipe */}
+            - Runs BEHIND the 3D spray brush (z-10 < z-20) on BOTH Desktop and Mobile */}
         <div
-          className="relative z-30 sm:z-10 w-full text-[#070B18] py-1 sm:py-1.5 border-y border-white/60 overflow-hidden my-1 sm:my-2.5"
+          className="relative z-10 w-full text-[#070B18] py-1 sm:py-1.5 border-y border-white/60 overflow-hidden my-1 sm:my-2.5"
           style={{
             background:
               'linear-gradient(90deg, #8b96ab 0%, #cdd5e2 15%, #eef2f8 29%, #97a3b7 46%, #dce2ed 61%, #f4f7fb 76%, #9faabe 90%, #cbd3e1 100%)',
@@ -146,32 +145,32 @@ export function HeroAndAboutStage() {
           </div>
         </div>
 
-        {/* Bottom Hero Bar (All Screens): Negative-Blend Tagline/Headline + Crisp CTAs */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full pt-2 sm:pt-3">
+        {/* Bottom Hero Bar (All Screens): Kept left on Mobile so the 3D gun continues smoothly down to Hero bottom edge */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full pt-1.5 sm:pt-3">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-end">
-            <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
-              <div className="relative z-30 mix-blend-difference space-y-1 text-white">
+            <div className="max-sm:w-[54%] lg:col-span-5 space-y-2 sm:space-y-4">
+              <div className="relative z-30 mix-blend-difference space-y-1 text-white max-sm:max-w-[162px]">
                 <div className="hidden sm:block lg:hidden font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/85">
                   Aerospace • Defence • Pharma • Automotive • Industrial
                 </div>
-                <p className="font-display text-[11px] sm:text-base font-semibold uppercase tracking-[0.06em] text-white">
+                <p className="font-display text-[10px] min-[390px]:text-[11px] sm:text-base font-semibold uppercase tracking-[0.06em] leading-snug text-white">
                   {HERO_CONTENT.subHeadline}
                 </p>
               </div>
-              <div className="relative z-30 flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className="relative z-30 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-1.5 sm:gap-3">
                 <a
                   href="#capabilities"
-                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-[#EEF1FA] text-[#0B0F1A] text-[11.5px] sm:text-sm font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all shadow-md whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-[#EEF1FA] text-[#0B0F1A] text-[11px] sm:text-sm font-semibold px-3.5 sm:px-5 py-2 sm:py-3 rounded-full transition-all shadow-md whitespace-nowrap"
                 >
                   <span>{HERO_CONTENT.primaryCta}</span>
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2B44E7] shrink-0" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 bg-[#050817]/90 border border-white/25 hover:border-white text-[10px] sm:text-[11px] font-mono-tech font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-white px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 bg-[#050817]/90 border border-white/25 hover:border-white text-[9.5px] sm:text-[11px] font-mono-tech font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-white px-3.5 sm:px-4 py-2 sm:py-3 rounded-full transition-colors whitespace-nowrap"
                 >
                   <span>Request Quote</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                 </a>
               </div>
             </div>

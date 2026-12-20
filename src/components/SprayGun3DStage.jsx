@@ -905,13 +905,13 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       const worldHalfW = 1.693 * aspect;
 
       if (vw < 640) {
-        // Mobile only: larger Hero right-side brush sitting directly above the rolling white strip;
-        // bottom ~30% of body + entire pipe remain cleanly clipped behind the rolling strip.
-        const containerH = container.clientHeight || 680;
-        const baseScale = containerH > 600 ? 0.92 : 0.78;
-        const mobileScale = Math.min(baseScale, worldHalfW * 0.98);
-        const mobileX = worldHalfW * 0.54;
-        const mobileY = -1.68 + mobileScale * 0.68;
+        // Mobile only: gun continues past the z-10 metallic rolling strip all the way down to Hero's bottom edge;
+        // bottom ~30% of body + entire pipe tuck cleanly behind #about (max-sm:z-30) at the Hero bottom edge.
+        const containerH = container.clientHeight || 800;
+        const baseScale = containerH > 720 ? 0.88 : 0.78;
+        const mobileScale = Math.min(baseScale, worldHalfW * 1.08);
+        const mobileX = worldHalfW * 0.65;
+        const mobileY = -1.69 + mobileScale * 0.72;
         gun.pivotWrapper.position.set(mobileX, mobileY, 0.18);
         gun.pivotWrapper.rotation.set(0.08, -2.42, 0.04);
         gun.pivotWrapper.scale.setScalar(mobileScale);
@@ -969,7 +969,7 @@ export function SprayGun3DStage({ scrollProgressRef }) {
   }, [scrollProgressRef]);
 
   return (
-    <div className="max-sm:absolute max-sm:top-0 max-sm:inset-x-0 max-sm:h-[calc(100svh-114px)] sm:sticky sm:top-0 sm:h-[100svh] w-full pointer-events-none overflow-hidden">
+    <div className="max-sm:absolute max-sm:top-0 max-sm:inset-x-0 max-sm:h-[100svh] sm:sticky sm:top-0 sm:h-[100svh] w-full pointer-events-none overflow-hidden">
       <div
         ref={containerRef}
         className="relative w-full h-full"
