@@ -94,7 +94,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Atmospheric Sweep (Higher Left Wave, Lower Right Wave) + Left-Aligned JDM Lockup */}
-      <div className="relative w-full pt-36 sm:pt-60 pb-4 sm:pb-6 overflow-hidden select-none">
+      <div className="relative w-full pt-40 sm:pt-64 pb-0 overflow-hidden select-none">
         <div
           className="absolute inset-0 pointer-events-none"
           aria-hidden="true"
@@ -113,8 +113,8 @@ export function Footer() {
 
         {/* Left-Edge-Spaced Monumental "JDM" + Horizontal "Aerospace Special Process™" Top-Aligned */}
         <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 flex items-start justify-start">
-          <div className="inline-flex items-start gap-2.5 sm:gap-5">
-            <span className="font-display font-extrabold tracking-[-0.055em] leading-[0.76] text-white text-[clamp(4.8rem,20vw,16.5rem)]">
+          <div className="inline-flex items-start gap-2.5 sm:gap-5 translate-y-[0.06em]">
+            <span className="font-display font-extrabold tracking-[-0.055em] leading-[0.72] text-white text-[clamp(4.8rem,20vw,16.5rem)]">
               JDM
             </span>
             <div className="flex flex-col leading-[1.06] pt-[1px] sm:pt-[4px] lg:pt-[6px]">
