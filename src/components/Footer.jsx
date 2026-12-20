@@ -142,7 +142,7 @@ export function Footer() {
         </svg>
 
         {/* Left-Edge-Spaced Monumental "JDM" + Horizontal "Aerospace Special Process™" Top-Aligned */}
-        <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 flex items-start justify-start">
+        <div className="relative z-10 w-full pl-11 pr-5 sm:px-10 lg:px-14 flex items-start justify-start">
           <div className="inline-flex items-start gap-2.5 sm:gap-5 translate-y-[0.06em]">
             <span className="font-display font-extrabold tracking-[-0.055em] leading-[0.72] text-white text-[clamp(4.8rem,20vw,16.5rem)]">
               JDM
