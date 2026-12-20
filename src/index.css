@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ref-cobalt: #2b44e7;
+    --ref-cobalt-bright: #3b56f5;
+    --ref-indigo: #18289a;
+    --ref-midnight: #0a1242;
+    --ref-obsidian: #050817;
+    --ref-ink: #0b0f1a;
+    --ref-muted: #7c8296;
+    --ref-surface-soft: #f3f4f8;
+    --ref-border: #e4e6ef;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--ref-ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: var(--ref-ink);
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Cobalt-to-midnight hero & services gradient from Ref B */
+.ref-cobalt-band {
+  background:
+    radial-gradient(64% 72% at 24% 18%, #3b56f5 0%, rgba(43, 68, 231, 0.72) 38%, rgba(24, 40, 154, 0.35) 62%, rgba(5, 8, 23, 0) 88%),
+    radial-gradient(56% 64% at 78% 82%, rgba(24, 40, 154, 0.7) 0%, rgba(10, 18, 66, 0.4) 55%, rgba(5, 8, 23, 0) 88%),
+    linear-gradient(155deg, #2137c8 0%, #101b6b 52%, #050817 100%);
+}
+
+/* Ref B luminous blue Services section */
+.ref-services-gradient {
+  background:
+    radial-gradient(68% 72% at 22% 20%, #445ef7 0%, rgba(43, 68, 231, 0.65) 42%, rgba(16, 27, 107, 0) 82%),
+    linear-gradient(180deg, #2b44e7 0%, #1b2ca8 48%, #0a1242 100%);
+}
+
+/* Ref A dark space-horizon metric card */
+.ref-horizon-card {
+  background:
+    radial-gradient(85% 60% at 55% 96%, rgba(82, 128, 230, 0.48) 0%, rgba(30, 58, 138, 0.32) 38%, rgba(5, 8, 23, 0) 75%),
+    linear-gradient(180deg, #040713 0%, #09112b 58%, #152b69 88%, #2a4ea3 100%);
+}
+
+/* Ref B contact-to-mist atmospheric footer transition */
+.ref-contact-mist {
+  background:
+    radial-gradient(70% 65% at 25% 15%, rgba(34, 57, 198, 0.45) 0%, rgba(10, 18, 66, 0) 70%),
+    linear-gradient(180deg, #070c2b 0%, #13226c 34%, #6a80ce 66%, #eef1fa 92%, #ffffff 100%);
+}
+
+@layer components {
+  .ref-card {
+    background: #ffffff;
+    border: 1px solid #e4e6ef;
+    border-radius: 22px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ref-card:hover {
+    border-color: rgba(43, 68, 231, 0.38);
+    box-shadow: 0 22px 48px -20px rgba(10, 18, 66, 0.14);
+  }
+}
+
+/* Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
