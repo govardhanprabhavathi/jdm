@@ -97,7 +97,7 @@ export const ABOUT_CONTENT = {
       tag: 'FDA / Heavy Duty',
       description:
         'Food-grade non-stick fluoropolymer coatings and heavy-duty industrial protection.',
-      span: 'lg:col-span-2',
+      span: 'lg:col-span-1',
       accent: 'blue',
     },
   ],

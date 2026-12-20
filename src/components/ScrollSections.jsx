@@ -448,15 +448,15 @@ export function CapabilitiesAndIndustriesSection() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-            {ABOUT_CONTENT.industries.map((ind) => {
+            {ABOUT_CONTENT.industries.map((ind, idx) => {
               const isNavy = ind.accent === 'navy';
               const isBlue = ind.accent === 'blue';
-              const isFeatured = isNavy || isBlue;
+              const isWideRow = idx < 2;
               return (
                 <div
                   key={ind.name}
                   className={`${
-                    isFeatured ? 'col-span-2 lg:col-span-2' : 'col-span-1 lg:col-span-1'
+                    isWideRow ? 'col-span-2 lg:col-span-2' : 'col-span-1 lg:col-span-1'
                   } rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 flex flex-col justify-between gap-3 border ${
                     isNavy
                       ? 'bg-[#080E2B] text-white border-[#080E2B]'
