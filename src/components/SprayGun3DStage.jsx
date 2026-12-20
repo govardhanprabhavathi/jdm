@@ -969,7 +969,7 @@ export function SprayGun3DStage({ scrollProgressRef }) {
   }, [scrollProgressRef]);
 
   return (
-    <div className="max-sm:absolute max-sm:top-0 max-sm:inset-x-0 max-sm:h-[calc(100svh-126px)] sm:sticky sm:top-0 sm:h-[100svh] w-full pointer-events-none overflow-hidden">
+    <div className="max-sm:absolute max-sm:top-0 max-sm:inset-x-0 max-sm:h-[calc(100svh-114px)] sm:sticky sm:top-0 sm:h-[100svh] w-full pointer-events-none overflow-hidden">
       <div
         ref={containerRef}
         className="relative w-full h-full"
