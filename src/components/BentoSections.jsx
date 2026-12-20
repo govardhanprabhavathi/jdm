@@ -676,47 +676,30 @@ export function BentoSections() {
               </div>
             </div>
 
-            {/* 20+ Clients Marquee & Compact 2-Col Mobile / 4-Col Desktop Bento */}
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-                  Trusted By Aerospace &amp; Industrial Leaders
-                </h3>
-                <span className="text-xs text-white/65">
-                  20+ OEMs &amp; Tier-1 Partners
-                </span>
-              </div>
-
-              <div className="overflow-hidden border border-white/12 bg-white/5 py-3 rounded-2xl">
-                <div className="animate-marquee flex items-center gap-6 px-4">
-                  {[...CLIENTS, ...CLIENTS].map((client, idx) => (
-                    <span
-                      key={`${client}-${idx}`}
-                      className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#A3B4FF]" />
-                      <span>{client}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
-                {CLIENTS.map((client, idx) => (
-                  <div
-                    key={client}
-                    className="rounded-xl bg-white/[0.06] border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-3"
-                  >
-                    <span className="font-mono-tech text-[10px] sm:text-[11px] text-[#8EA4FF] shrink-0">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-[11px] sm:text-[13px] font-medium text-white/90 leading-snug">
-                      {client}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            {/* Clients Header (full-bleed white rolling strip moved outside container below) */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                Trusted By Aerospace &amp; Industrial Leaders
+              </h3>
+              <span className="text-xs text-white/65">
+                20+ OEMs &amp; Tier-1 Partners
+              </span>
             </div>
+          </div>
+        </div>
+
+        {/* Full-Bleed Edge-to-Edge White Companies Rolling Container (No Duplicate List Below) */}
+        <div className="mt-5 w-full bg-white text-[#0B0F1A] py-4 sm:py-5 border-y border-[#E4E6EF] overflow-hidden">
+          <div className="animate-marquee flex items-center gap-7 sm:gap-10 px-4">
+            {[...CLIENTS, ...CLIENTS].map((client, idx) => (
+              <span
+                key={`${client}-${idx}`}
+                className="inline-flex items-center gap-3 text-sm sm:text-base font-display font-semibold text-[#0B0F1A] whitespace-nowrap"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#2B44E7] shrink-0" />
+                <span>{client}</span>
+              </span>
+            ))}
           </div>
         </div>
 
