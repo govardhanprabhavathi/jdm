@@ -690,10 +690,13 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       const worldHalfW = 1.693 * aspect;
 
       if (vw < 640) {
-        // Mobile only: locked strictly on Hero right side, bottom ~30% of body + entire pipe clipped cleanly behind white strip
-        gun.pivotWrapper.position.set(worldHalfW * 0.52, -0.90, 0.18);
+        // Mobile only: full-screen Hero right-side gun, bottom ~30% of body + entire pipe clipped behind white strip
+        const mobileScale = Math.min(0.70, worldHalfW * 0.72);
+        const mobileX = worldHalfW * 0.56;
+        const mobileY = -1.66 + mobileScale * 0.70;
+        gun.pivotWrapper.position.set(mobileX, mobileY, 0.18);
         gun.pivotWrapper.rotation.set(0.08, -2.42, 0.04);
-        gun.pivotWrapper.scale.setScalar(0.90);
+        gun.pivotWrapper.scale.setScalar(mobileScale);
         renderer.render(scene, camera);
         return;
       }
@@ -745,7 +748,7 @@ export function SprayGun3DStage({ scrollProgressRef }) {
   }, [scrollProgressRef]);
 
   return (
-    <div className="max-sm:absolute max-sm:top-0 max-sm:inset-x-0 max-sm:h-[420px] sm:sticky sm:top-0 sm:h-[100svh] w-full pointer-events-none overflow-hidden">
+    <div className="max-sm:absolute max-sm:top-0 max-sm:inset-x-0 max-sm:h-[calc(100svh-44px)] sm:sticky sm:top-0 sm:h-[100svh] w-full pointer-events-none overflow-hidden">
       <div
         ref={containerRef}
         className="relative w-full h-full"

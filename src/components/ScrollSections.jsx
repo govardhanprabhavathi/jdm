@@ -52,7 +52,7 @@ export function HeroAndAboutStage() {
       {/* ================================================================= */}
       <section
         id="home"
-        className="relative bg-[#050817] text-white pt-20 sm:pt-28 pb-0 sm:pb-14 sm:min-h-[100svh] flex flex-col justify-between sm:rounded-b-[40px] overflow-hidden"
+        className="relative bg-[#050817] text-white pt-20 sm:pt-28 pb-0 sm:pb-14 min-h-[100svh] flex flex-col justify-between sm:rounded-b-[40px] overflow-hidden"
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -63,45 +63,29 @@ export function HeroAndAboutStage() {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full sm:flex-1 flex flex-col justify-between gap-4 sm:gap-8 max-sm:h-[340px] max-sm:pb-5">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full flex-1 flex flex-col justify-between gap-4 sm:gap-8 max-sm:pt-3 max-sm:pb-6">
           {/* Top Headline + Desktop Right Engineering Copy */}
           <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start pt-2 sm:pt-4">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="max-sm:w-[52%] lg:col-span-4 space-y-2 sm:space-y-3"
+              className="w-full lg:col-span-4 space-y-3 sm:space-y-3"
             >
-              <div className="inline-flex items-center gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] tracking-[0.12em] uppercase text-[#A3B4FF]">
-                <span>[ EST. 2016 • ISO 9001 ]</span>
+              <div className="flex items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] tracking-[0.12em] uppercase text-[#A3B4FF]">
+                <span>[ EST. 2016 • ISO 9001:2015 ]</span>
+                <span className="sm:hidden text-white/60">[ PEENYA ]</span>
               </div>
-              <h1 className="font-display text-[26px] sm:text-[46px] lg:text-[56px] font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white">
+              <h1 className="font-display text-[36px] min-[390px]:text-[40px] sm:text-[46px] lg:text-[56px] font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white">
                 Advanced
                 <br />
                 Surface
                 <br />
                 Finishing
               </h1>
-              <p className="lg:hidden text-[11px] sm:text-sm text-white/75 leading-snug max-w-[185px] sm:max-w-xs pt-0.5">
-                Precision coatings, blasting &amp; thermal spray in Peenya.
+              <p className="lg:hidden text-[12.5px] min-[390px]:text-[13px] sm:text-sm text-white/75 leading-snug sm:leading-relaxed max-w-[330px] sm:max-w-xs pt-0.5 sm:pt-1">
+                Precision abrasive blasting, liquid spray painting, thermal spray, metallization &amp; fluoropolymer coatings in Peenya.
               </p>
-              {/* Mobile-only CTAs stacked cleanly on left beside the right-side gun */}
-              <div className="sm:hidden flex flex-col items-start gap-2 pt-2">
-                <a
-                  href="#capabilities"
-                  className="inline-flex items-center gap-1.5 bg-white text-[#0B0F1A] text-[11.5px] font-semibold px-4 py-2 rounded-full shadow-md"
-                >
-                  <span>Explore</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#2B44E7]" />
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1 bg-[#050817]/85 border border-white/25 text-[10px] font-mono-tech font-semibold uppercase tracking-[0.1em] text-white px-3.5 py-2 rounded-full"
-                >
-                  <span>Request Quote</span>
-                  <ArrowUpRight className="w-3 h-3" />
-                </a>
-              </div>
             </motion.div>
 
             {/* Center Open Stage for Tablet/Desktop Unified Floating Metallic 3D Gun */}
@@ -124,6 +108,29 @@ export function HeroAndAboutStage() {
                 {HERO_CONTENT.supportingLine}
               </p>
             </motion.div>
+          </div>
+
+          {/* Mobile Lower-Left Value Line & CTAs Beside Lower-Right 3D Gun */}
+          <div className="sm:hidden relative z-30 w-[52%] space-y-3 mt-auto pb-1">
+            <p className="font-display text-[10.5px] min-[390px]:text-[11px] font-semibold uppercase tracking-[0.06em] leading-snug text-white/85">
+              {HERO_CONTENT.subHeadline}
+            </p>
+            <div className="flex flex-col items-start gap-2">
+              <a
+                href="#capabilities"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap bg-white text-[#0B0F1A] text-[11px] min-[390px]:text-[12px] font-semibold px-3.5 min-[390px]:px-4 py-2.5 rounded-full shadow-md"
+              >
+                <span>Explore Capabilities</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#2B44E7] shrink-0" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap bg-[#050817]/85 backdrop-blur-md border border-white/25 text-[10px] font-mono-tech font-semibold uppercase tracking-[0.1em] text-white px-4 py-2.5 rounded-full"
+              >
+                <span>Request Quote</span>
+                <ArrowUpRight className="w-3 h-3 shrink-0" />
+              </a>
+            </div>
           </div>
 
           {/* Desktop Middle Bracketed Sector Strip Split Around Centered Gun */}
