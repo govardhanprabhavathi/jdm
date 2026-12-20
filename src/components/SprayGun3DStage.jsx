@@ -905,19 +905,19 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       const worldHalfW = 1.693 * aspect;
 
       if (vw < 640) {
-        // Mobile only: stays on Hero right side down to Hero's bottom edge while slowly rotating
-        // on scroll from 3/4 profile (-2.42) to front-facing nozzle (-1.56) so its 3D depth shines.
+        // Mobile only: stays on Hero right side down to Hero's bottom edge while rotating
+        // slowly on scroll from 3/4 profile (-2.42) and stopping cleanly at -1.94.
         const containerH = container.clientHeight || 800;
         const baseScale = containerH > 720 ? 0.82 : 0.78;
         const mobileScale = Math.min(baseScale, worldHalfW * 1.04);
         const mobileX = worldHalfW * 0.65;
         const mobileY = -1.53 + mobileScale * 0.72;
 
-        const mP = Math.min(1, smoothP * 1.35);
+        const mP = Math.min(1, smoothP * 0.9);
         const mEase = mP * mP * (3 - 2 * mP);
-        const mRotY = THREE.MathUtils.lerp(-2.42, -1.56, mEase);
-        const mRotX = THREE.MathUtils.lerp(0.08, 0.16, mEase);
-        const mRotZ = THREE.MathUtils.lerp(0.04, 0.0, mEase);
+        const mRotY = THREE.MathUtils.lerp(-2.42, -1.94, mEase);
+        const mRotX = THREE.MathUtils.lerp(0.08, 0.125, mEase);
+        const mRotZ = THREE.MathUtils.lerp(0.04, 0.018, mEase);
 
         gun.pivotWrapper.position.set(mobileX, mobileY, 0.18);
         gun.pivotWrapper.rotation.set(mRotX, mRotY, mRotZ);
