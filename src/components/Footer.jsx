@@ -93,23 +93,53 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Atmospheric Sweep (Higher Left Wave, Lower Right Wave) + Left-Aligned JDM Lockup */}
-      <div className="relative w-full pt-40 sm:pt-64 pb-0 overflow-hidden select-none">
-        <div
-          className="absolute inset-0 pointer-events-none"
+      {/* Bottom Continuous Sweeping Atmospheric Wave + Left-Aligned Flush JDM Lockup */}
+      <div className="relative w-full pt-44 sm:pt-68 pb-0 overflow-hidden select-none bg-white">
+        {/* Continuous multi-curve blurred SVG wave — zero breaks, zero pinched lobes */}
+        <svg
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          viewBox="0 0 1440 460"
+          preserveAspectRatio="none"
           aria-hidden="true"
-          style={{
-            background: `
-              linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 7%, rgba(255, 255, 255, 0) 28%),
-              radial-gradient(76% 68% at 88% 26%, #ffffff 0%, rgba(255, 255, 255, 0.96) 46%, rgba(255, 255, 255, 0) 80%),
-              radial-gradient(58% 64% at 12% 94%, #01040c 0%, #040d21 38%, rgba(8, 28, 66, 0.68) 66%, rgba(255, 255, 255, 0) 92%),
-              radial-gradient(46% 36% at 86% 102%, #05183c 0%, #103f87 42%, rgba(62, 132, 212, 0.36) 72%, rgba(255, 255, 255, 0) 94%),
-              radial-gradient(66% 72% at 10% 50%, rgba(92, 152, 222, 0.92) 0%, rgba(40, 102, 186, 0.72) 42%, rgba(255, 255, 255, 0) 82%),
-              radial-gradient(58% 50% at 50% 88%, rgba(22, 74, 152, 0.9) 0%, rgba(65, 136, 214, 0.64) 46%, rgba(255, 255, 255, 0) 86%),
-              linear-gradient(206deg, #ffffff 0%, #ffffff 38%, #cbe0f7 54%, #4d8fd9 70%, #0f3673 86%, #020612 100%)
-            `,
-          }}
-        />
+        >
+          <defs>
+            <linearGradient id="footerDeepWaveGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#01040c" />
+              <stop offset="48%" stopColor="#06193d" />
+              <stop offset="100%" stopColor="#0b2f6b" />
+            </linearGradient>
+            <linearGradient id="footerTopFadeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="22%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+            <filter id="footerWaveBlur" x="-25%" y="-40%" width="150%" height="180%">
+              <feGaussianBlur stdDeviation="44" />
+            </filter>
+          </defs>
+
+          <rect width="1440" height="460" fill="#ffffff" />
+
+          <g filter="url(#footerWaveBlur)">
+            {/* Smooth continuous cerulean horizon arc: high on left, sloping smoothly lower on right */}
+            <path
+              d="M -220 75 C 320 105, 860 198, 1660 258 L 1660 620 L -220 620 Z"
+              fill="#6ba8e6"
+            />
+            {/* Continuous royal-cobalt mid band */}
+            <path
+              d="M -220 128 C 320 162, 860 242, 1660 294 L 1660 620 L -220 620 Z"
+              fill="#1f5eb3"
+            />
+            {/* Continuous deep obsidian-to-navy bottom band */}
+            <path
+              d="M -220 202 C 300 246, 820 332, 1660 374 L 1660 620 L -220 620 Z"
+              fill="url(#footerDeepWaveGrad)"
+            />
+          </g>
+
+          {/* Soft top veil guaranteeing zero cutoff line against upper white footer */}
+          <rect width="1440" height="460" fill="url(#footerTopFadeGrad)" />
+        </svg>
 
         {/* Left-Edge-Spaced Monumental "JDM" + Horizontal "Aerospace Special Process™" Top-Aligned */}
         <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 flex items-start justify-start">
