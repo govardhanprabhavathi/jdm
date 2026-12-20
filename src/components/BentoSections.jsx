@@ -693,14 +693,14 @@ export function BentoSections() {
         </div>
 
         {/* Full-Bleed Edge-to-Edge White Companies Rolling Container (No Duplicate List Below) */}
-        <div className="mt-5 w-full bg-white text-[#0B0F1A] py-4 sm:py-5 border-y border-[#E4E6EF] overflow-hidden">
+        <div className="mt-5 w-full bg-white text-[#0B0F1A] py-2 sm:py-2.5 border-y border-[#E4E6EF] overflow-hidden">
           <div className="animate-marquee flex items-center gap-7 sm:gap-10 px-4">
             {[...CLIENTS, ...CLIENTS].map((client, idx) => (
               <span
                 key={`${client}-${idx}`}
-                className="inline-flex items-center gap-3 text-sm sm:text-base font-display font-semibold text-[#0B0F1A] whitespace-nowrap"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-display font-semibold text-[#0B0F1A] whitespace-nowrap leading-none"
               >
-                <span className="w-2 h-2 rounded-full bg-[#2B44E7] shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2B44E7] shrink-0" />
                 <span>{client}</span>
               </span>
             ))}
