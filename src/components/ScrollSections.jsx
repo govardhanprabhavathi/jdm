@@ -104,7 +104,7 @@ export function HeroAndAboutStage() {
           </div>
 
           {/* Mobile Mid-Left 2x2 Bento Spec Grid Beside Larger Right-Side 3D Gun */}
-          <div className="sm:hidden relative z-30 mix-blend-difference w-[41%] min-[390px]:w-[42%] my-auto py-1">
+          <div className="sm:hidden relative z-30 mix-blend-difference w-[41%] min-[390px]:w-[41%] mt-4 mb-auto py-1">
             <div className="grid grid-cols-2 gap-1.5">
               {HERO_MOBILE_SPECS.map((item) => (
                 <div
@@ -123,13 +123,18 @@ export function HeroAndAboutStage() {
           </div>
         </div>
 
-        {/* Continuous Shining Iridescent Chromium Rolling Sector Strip (slim ~2/3 height):
+        {/* Continuous Brushed-Metallic Rolling Sector Strip (slim ~2/3 height):
             - Runs BEHIND the 3D spray brush (z-10 < z-20) on BOTH Desktop and Mobile */}
-        <div className="chrome-rolling-strip relative z-10 w-full text-[#050817] py-1 sm:py-1.5 border-y border-white/80 overflow-hidden my-1 sm:my-2.5">
-          <div
-            className="animate-marquee flex items-center gap-6 px-4 font-mono-tech text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.15em] leading-none"
-            style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.45)' }}
-          >
+        <div
+          className="relative z-10 w-full text-[#070B18] py-1 sm:py-1.5 border-y border-white/60 overflow-hidden my-1 sm:my-2.5"
+          style={{
+            background:
+              'linear-gradient(90deg, #8b96ab 0%, #cdd5e2 15%, #eef2f8 29%, #97a3b7 46%, #dce2ed 61%, #f4f7fb 76%, #9faabe 90%, #cbd3e1 100%)',
+            boxShadow:
+              'inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(10, 16, 40, 0.28)',
+          }}
+        >
+          <div className="animate-marquee flex items-center gap-6 px-4 font-mono-tech text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.15em] leading-none">
             {[...HERO_CONTENT.industriesStrip, ...HERO_CONTENT.industriesStrip].map(
               (sector, idx) => (
                 <span key={`${sector}-${idx}`} className="whitespace-nowrap py-0.5">

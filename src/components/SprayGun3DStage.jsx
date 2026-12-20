@@ -908,10 +908,10 @@ export function SprayGun3DStage({ scrollProgressRef }) {
         // Mobile only: stays on Hero right side down to Hero's bottom edge while slowly rotating
         // on scroll from 3/4 profile (-2.42) to front-facing nozzle (-1.56) so its 3D depth shines.
         const containerH = container.clientHeight || 800;
-        const baseScale = containerH > 720 ? 0.88 : 0.78;
-        const mobileScale = Math.min(baseScale, worldHalfW * 1.08);
+        const baseScale = containerH > 720 ? 0.82 : 0.78;
+        const mobileScale = Math.min(baseScale, worldHalfW * 1.04);
         const mobileX = worldHalfW * 0.65;
-        const mobileY = -1.69 + mobileScale * 0.72;
+        const mobileY = -1.53 + mobileScale * 0.72;
 
         const mP = Math.min(1, smoothP * 1.35);
         const mEase = mP * mP * (3 - 2 * mP);
