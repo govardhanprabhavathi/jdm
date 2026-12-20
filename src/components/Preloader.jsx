@@ -32,10 +32,10 @@ export function Preloader() {
   const onesTrackRef = useRef(null);
 
   useEffect(() => {
-    // Total lifecycle (roll + settle + fade) completes right at 3.0 seconds
-    const rollDurationMs = 2450;
-    const holdAtFullMs = 100;
-    const fadeDurationMs = 450;
+    // 1.95s roll (01 -> 100) + 50ms settle + 1.0s slow black dissolve = 3.0s total launch
+    const rollDurationMs = 1950;
+    const holdAtFullMs = 50;
+    const fadeDurationMs = 1000;
 
     // Gentle randomized organic speed variation that stays strictly forward (never stalls/reverses)
     const phaseA = Math.random() * Math.PI * 2;
@@ -134,10 +134,8 @@ export function Preloader() {
       role="status"
       aria-live="polite"
       aria-label="Loading JDM Aerospace Special Process"
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden select-none transition-all duration-[450ms] ease-out ${
-        fading
-          ? 'opacity-0 scale-[1.015] pointer-events-none'
-          : 'opacity-100 scale-100 pointer-events-auto'
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden select-none transition-opacity duration-[1000ms] ease-in-out ${
+        fading ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
       }`}
       style={{
         background:
@@ -154,8 +152,12 @@ export function Preloader() {
         aria-hidden="true"
       />
 
-      {/* Centered white JDM logo cutout only — zero text underneath */}
-      <div className="relative z-10 flex items-center justify-center px-6">
+      {/* Centered white JDM logo cutout only — fades gently ahead of the black veil */}
+      <div
+        className={`relative z-10 flex items-center justify-center px-6 transition-opacity duration-[550ms] ease-out ${
+          fading ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
         <img
           src="/images/jdmlogo-white.png"
           alt="JDM Logo"
@@ -164,7 +166,11 @@ export function Preloader() {
       </div>
 
       {/* Bottom-left corner: continuous 60fps odometer rolling digits growing from 01 -> 100 (half final size) */}
-      <div className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 lg:left-14 z-10">
+      <div
+        className={`absolute bottom-6 left-6 sm:bottom-10 sm:left-10 lg:left-14 z-10 transition-opacity duration-[550ms] ease-out ${
+          fading ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
         <div
           ref={scaleWrapRef}
           className="inline-flex items-end font-display font-extrabold tracking-[-0.04em] leading-none text-white text-[2.625rem] sm:text-[3.75rem] lg:text-[4.75rem] origin-bottom-left will-change-transform"
