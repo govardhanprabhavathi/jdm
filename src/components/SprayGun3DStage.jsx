@@ -3,8 +3,8 @@ import * as THREE from 'three';
 
 /**
  * Generates high-resolution repeating anisotropic brushed-metal albedo, bump,
- * and roughness maps so cylindrical cups and machined flat grips both show
- * realistic fine brushed steel hairlines.
+ * and roughness maps so cylindrical cups and sculpted machined grips both
+ * reflect crisp specular studio bands cut with ultra-fine brushed steel grain.
  */
 function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
   const size = 1024;
@@ -24,14 +24,14 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
   roughCanvas.height = size;
   const rCtx = roughCanvas.getContext('2d');
 
-  // Fine brushed stainless albedo + controlled roughness range (0.58..0.95)
-  cCtx.fillStyle = '#dde2ea';
+  // Clean bright steel albedo + high-contrast roughness streaks (0.62..1.0)
+  cCtx.fillStyle = '#e6eaf0';
   cCtx.fillRect(0, 0, size, size);
 
   bCtx.fillStyle = '#808080';
   bCtx.fillRect(0, 0, size, size);
 
-  rCtx.fillStyle = '#b8b8b8';
+  rCtx.fillStyle = '#c4c4c4';
   rCtx.fillRect(0, 0, size, size);
 
   let seed = 42 + seedOffset;
@@ -41,28 +41,28 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
   };
 
   // Subtle broad lathe/machining tonal bands
-  for (let band = 0; band < 72; band++) {
+  for (let band = 0; band < 84; band++) {
     const y = rand() * size;
-    const h = 4 + rand() * 18;
+    const h = 3 + rand() * 14;
     const bright = rand() > 0.5;
-    cCtx.fillStyle = bright ? 'rgba(255,255,255,0.045)' : 'rgba(70,82,102,0.045)';
+    cCtx.fillStyle = bright ? 'rgba(255,255,255,0.035)' : 'rgba(65,76,94,0.04)';
     cCtx.fillRect(0, y, size, h);
-    rCtx.fillStyle = bright ? 'rgba(155,155,155,0.07)' : 'rgba(215,215,215,0.07)';
+    rCtx.fillStyle = bright ? 'rgba(145,145,145,0.09)' : 'rgba(245,245,245,0.09)';
     rCtx.fillRect(0, y, size, h);
   }
 
   // Dense crisp horizontal brushed steel hairlines (wrapped seamlessly across edges)
-  for (let i = 0; i < 6800; i++) {
+  for (let i = 0; i < 8200; i++) {
     const y = rand() * size;
     const x = rand() * size;
-    const len = 70 + rand() * 380;
-    const isLight = rand() > 0.45;
-    const alpha = 0.055 + rand() * 0.135;
+    const len = 80 + rand() * 420;
+    const isLight = rand() > 0.46;
+    const alpha = 0.05 + rand() * 0.14;
 
     cCtx.strokeStyle = isLight
-      ? `rgba(252, 254, 255, ${alpha.toFixed(3)})`
-      : `rgba(98, 110, 128, ${(alpha * 0.9).toFixed(3)})`;
-    cCtx.lineWidth = 0.5 + rand() * 1.0;
+      ? `rgba(253, 254, 255, ${alpha.toFixed(3)})`
+      : `rgba(88, 99, 118, ${(alpha * 0.9).toFixed(3)})`;
+    cCtx.lineWidth = 0.45 + rand() * 0.85;
     cCtx.beginPath();
     cCtx.moveTo(x, y);
     cCtx.lineTo(x + len, y);
@@ -74,9 +74,9 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
       cCtx.stroke();
     }
 
-    const bLum = isLight ? Math.floor(150 + rand() * 75) : Math.floor(45 + rand() * 65);
-    bCtx.strokeStyle = `rgba(${bLum}, ${bLum}, ${bLum}, ${(alpha * 1.0).toFixed(3)})`;
-    bCtx.lineWidth = 0.55 + rand() * 0.95;
+    const bLum = isLight ? Math.floor(155 + rand() * 80) : Math.floor(40 + rand() * 65);
+    bCtx.strokeStyle = `rgba(${bLum}, ${bLum}, ${bLum}, ${(alpha * 1.1).toFixed(3)})`;
+    bCtx.lineWidth = 0.5 + rand() * 0.85;
     bCtx.beginPath();
     bCtx.moveTo(x, y);
     bCtx.lineTo(x + len, y);
@@ -88,9 +88,9 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
       bCtx.stroke();
     }
 
-    const rLum = isLight ? Math.floor(145 + rand() * 55) : Math.floor(200 + rand() * 50);
-    rCtx.strokeStyle = `rgba(${rLum}, ${rLum}, ${rLum}, ${(alpha * 1.1).toFixed(3)})`;
-    rCtx.lineWidth = 0.6 + rand() * 1.0;
+    const rLum = isLight ? Math.floor(138 + rand() * 52) : Math.floor(205 + rand() * 48);
+    rCtx.strokeStyle = `rgba(${rLum}, ${rLum}, ${rLum}, ${(alpha * 1.25).toFixed(3)})`;
+    rCtx.lineWidth = 0.55 + rand() * 0.9;
     rCtx.beginPath();
     rCtx.moveTo(x, y);
     rCtx.lineTo(x + len, y);
@@ -124,228 +124,270 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
 
 function createBrushedMetalMaps() {
   return {
-    cup: createBrushedTextureSet(3.6, 2.8, 0),
-    grip: createBrushedTextureSet(1.5, 1.5, 17),
+    cup: createBrushedTextureSet(3.2, 2.8, 0),
+    grip: createBrushedTextureSet(1.6, 1.6, 17),
   };
 }
 
 /**
- * High-contrast studio photography reflection dome:
- * Deep charcoal-navy negative fill surround paired with crisp HDR studio softboxes
- * and narrow rear cool-blue edge strips for realistic specular ribbon separation.
+ * Generates a continuous HDR Float32 Equirectangular studio photography lightbox map
+ * and prefilters it with PMREMGenerator. Smooth Gaussian HDR studio softboxes +
+ * charcoal negative-fill bands give curved stainless steel and machined aluminum
+ * genuine KeyShot / studio-photo tonal roll-off with zero flat grey slabs.
  */
 function createPhotorealStudioEnv(renderer) {
-  const envScene = new THREE.Scene();
-  // Deep charcoal-navy studio room so brushed silver reflects crisp contrasting ribbons
-  envScene.background = new THREE.Color(0x161d2b);
+  const width = 1024;
+  const height = 512;
+  const data = new Uint16Array(width * height * 4);
+  const toHalf = THREE.DataUtils.toHalfFloat;
 
-  const addPanel = (w, h, color, pos, rot) => {
-    const panel = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
-    );
-    panel.position.set(pos[0], pos[1], pos[2]);
-    panel.rotation.set(rot[0], rot[1], rot[2]);
-    envScene.add(panel);
+  const gauss = (d, s) => Math.exp(-(d * d) / (2 * s * s));
+  const angDist = (a, b) => {
+    let d = a - b;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    return d;
   };
 
-  // Controlled overhead studio softbox (catches cup lid & barrel crown without white blowout)
-  addPanel(
-    7.5,
-    4.2,
-    new THREE.Color(1.45, 1.5, 1.6),
-    [-0.5, 6.4, 2.6],
-    [Math.PI / 2.25, 0, 0]
-  );
+  for (let y = 0; y < height; y++) {
+    const v = (y + 0.5) / height;
+    // Standard Three.js equirectangular vertical angle: 0 at +Y (zenith), PI at -Y (nadir)
+    const theta = v * Math.PI;
+    const upFactor = Math.max(0, Math.cos(theta));
 
-  // Left-front vertical studio strip (bright silver vertical band on left side of cup & nozzle)
-  addPanel(
-    2.6,
-    11,
-    new THREE.Color(1.75, 1.82, 1.95),
-    [-4.6, 1.2, 5.2],
-    [0, 0.72, 0]
-  );
+    for (let x = 0; x < width; x++) {
+      const u = (x + 0.5) / width;
+      const phi = (u - 0.5) * Math.PI * 2;
 
-  // Center-front broad brushed silver studio bounce (illuminates nozzle, collar & cup center-right)
-  addPanel(
-    2.3,
-    10.5,
-    new THREE.Color(1.9, 1.96, 2.1),
-    [1.6, 1.1, 6.4],
-    [0, -0.24, 0]
-  );
+      // Ambient studio room base (rich charcoal-slate upper, deep shadow lower)
+      const skyBase = 0.14 + 0.18 * upFactor;
+      let r = skyBase * 0.96;
+      let g = skyBase * 1.0;
+      let b = skyBase * 1.08;
 
-  // Intentional dark negative-fill gobo between the two front softboxes (creates sleek dark stripe on cup)
-  addPanel(
-    1.5,
-    11,
-    new THREE.Color(0.05, 0.07, 0.12),
-    [-1.4, 0.6, 6.3],
-    [0, 0.22, 0]
-  );
+      // 1. Broad overhead studio canopy softbox (cup lid & top barrel spine)
+      const overhead = gauss(theta - 0.36, 0.36) * 2.55;
+      r += overhead * 0.98;
+      g += overhead * 1.0;
+      b += overhead * 1.04;
 
-  // Right-side silver rim kicker (traces barrel/trigger/handle curves crisply)
-  addPanel(
-    2.2,
-    10.5,
-    new THREE.Color(1.45, 1.52, 1.65),
-    [5.8, 0.8, 3.0],
-    [0, -Math.PI / 2.7, 0]
-  );
+      // 2. Primary front-left vertical softbox ribbon (smooth left-cup & barrel sheen)
+      const frontLeft =
+        gauss(angDist(phi, -0.78), 0.34) * gauss(theta - 1.38, 0.72) * 3.1;
+      r += frontLeft * 0.98;
+      g += frontLeft * 1.0;
+      b += frontLeft * 1.03;
 
-  // Soft neutral rear studio bounce so rotated #about gun face stays bright brushed silver
-  addPanel(
-    8.5,
-    9.5,
-    new THREE.Color(1.25, 1.32, 1.44),
-    [0, 1.6, -5.8],
-    [0, Math.PI, 0]
-  );
+      // 3. Secondary bright vertical studio strip on front-right (iconic specular band on cup)
+      const frontRightStrip =
+        gauss(angDist(phi, 0.38), 0.17) * gauss(theta - 1.4, 0.76) * 4.4;
+      r += frontRightStrip * 1.0;
+      g += frontRightStrip * 1.01;
+      b += frontRightStrip * 1.04;
 
-  // Subtle cool blue studio rear-side rim strips hugging curved outer silhouettes
-  addPanel(
-    2.0,
-    10.5,
-    new THREE.Color(0.28, 0.62, 1.95),
-    [5.4, 0.4, -4.0],
-    [0, -Math.PI / 4.0, 0]
-  );
-  addPanel(
-    1.8,
-    10.5,
-    new THREE.Color(0.25, 0.56, 1.8),
-    [-5.4, 0.6, -4.1],
-    [0, Math.PI / 4.1, 0]
-  );
+      // 4. Right studio key bounce (illuminates grip bevels, collar flutes, trigger edge & rotated #about view)
+      const rightSideKey =
+        gauss(angDist(phi, 1.35), 0.36) * gauss(theta - 1.42, 0.7) * 2.65;
+      r += rightSideKey * 0.98;
+      g += rightSideKey * 1.0;
+      b += rightSideKey * 1.05;
 
-  // Dark studio floor shadow band
-  addPanel(
-    14,
-    8,
-    new THREE.Color(0.06, 0.08, 0.13),
-    [0, -5.6, 2.2],
-    [-Math.PI / 2.15, 0, 0]
+      // 5. Balanced rear silver bounce (keeps rotated #about gun face bright brushed silver)
+      const rearSilver =
+        gauss(angDist(phi, Math.PI), 0.58) * gauss(theta - 1.32, 0.65) * 1.95;
+      r += rearSilver * 0.96;
+      g += rearSilver * 0.99;
+      b += rearSilver * 1.04;
+
+      // 6. Intentional studio negative-fill shadow band between front softboxes
+      const negFill =
+        gauss(angDist(phi, -0.14), 0.24) * gauss(theta - 1.5, 0.75);
+      const negAtten = 1.0 - 0.74 * negFill;
+      r *= negAtten;
+      g *= negAtten;
+      b *= negAtten;
+
+      // 7. Narrow cool-blue studio rim strips kissing outer silhouettes only
+      const rimBlueR =
+        gauss(angDist(phi, 2.24), 0.16) * gauss(theta - 1.52, 0.68) * 2.45;
+      const rimBlueL =
+        gauss(angDist(phi, -2.2), 0.16) * gauss(theta - 1.52, 0.68) * 2.15;
+      const rimBlue = rimBlueR + rimBlueL;
+      r += rimBlue * 0.18;
+      g += rimBlue * 0.52;
+      b += rimBlue * 1.25;
+
+      // 8. Studio floor negative-fill falloff below horizon
+      const floorDarken = 1.0 - 0.72 * Math.max(0, (theta - Math.PI * 0.58) / (Math.PI * 0.42));
+      r *= floorDarken;
+      g *= floorDarken;
+      b *= floorDarken;
+
+      const idx = (y * width + x) * 4;
+      data[idx] = toHalf(r);
+      data[idx + 1] = toHalf(g);
+      data[idx + 2] = toHalf(b);
+      data[idx + 3] = toHalf(1.0);
+    }
+  }
+
+  const equirectTex = new THREE.DataTexture(
+    data,
+    width,
+    height,
+    THREE.RGBAFormat,
+    THREE.HalfFloatType
   );
+  equirectTex.mapping = THREE.EquirectangularReflectionMapping;
+  equirectTex.minFilter = THREE.LinearFilter;
+  equirectTex.magFilter = THREE.LinearFilter;
+  equirectTex.needsUpdate = true;
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envRT = pmrem.fromScene(envScene, 0.02);
+  pmrem.compileEquirectangularShader();
+  const envRT = pmrem.fromEquirectangular(equirectTex);
+  equirectTex.dispose();
   pmrem.dispose();
   return envRT;
 }
 
 /**
- * Builds the 3D HVLP Spray Gun with photorealistic anisotropic brushed stainless cup,
- * machined brushed aluminum body/grip, champagne-nickel fluted collar, satin brass
- * nozzle, smoked gunmetal trigger, and braided metallic hose collar.
+ * Adds gentle pillow-crowned curvature and clean planar UVs across an extruded
+ * mesh (such as the handle grip) so flat faces become organically machined aluminum
+ * that catches smooth studio lighting gradients instead of flat slabs.
+ */
+function sculptExtrudedGripGeometry(geometry, crownDepth = 0.022) {
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  const cx = (box.min.x + box.max.x) * 0.5;
+  const halfW = Math.max(0.05, (box.max.x - box.min.x) * 0.5);
+  const pos = geometry.attributes.position;
+  const uv = geometry.attributes.uv;
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const nx = Math.max(-1, Math.min(1, (x - cx) / halfW));
+    const pillow = Math.cos(nx * Math.PI * 0.45);
+    const signZ = z >= 0 ? 1 : -1;
+    pos.setZ(i, z + signZ * crownDepth * Math.max(0, pillow));
+    if (uv) {
+      uv.setXY(i, (x - box.min.x) * 1.15, (y - box.min.y) * 1.15);
+    }
+  }
+
+  pos.needsUpdate = true;
+  if (uv) uv.needsUpdate = true;
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * Builds the 3D HVLP Spray Gun with photorealistic studio stainless cup,
+ * sculpted brushed aluminum body/grip, seamless champagne-nickel retaining collar,
+ * satin brass nozzle, smoked reflective gunmetal trigger, and steel-braided hose.
  */
 function createHvlpSprayGun(maps) {
   const gunRoot = new THREE.Group();
 
-  // 1. Machined Brushed Silver Aluminum (Barrel, Frame, Grip)
+  // 1. Machined Brushed Silver Aluminum (Barrel, Frame, Sculpted Grip)
   const brushedAluminumMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd0d6e0,
+    color: 0xd6dce5,
     map: maps.grip.colorMap,
-    metalness: 0.94,
-    roughness: 0.34,
+    metalness: 1.0,
+    roughness: 0.22,
     roughnessMap: maps.grip.roughnessMap,
     bumpMap: maps.grip.bumpMap,
-    bumpScale: 0.0032,
-    anisotropy: 0.55,
-    clearcoat: 0.04,
+    bumpScale: 0.0045,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.16,
+    envMapIntensity: 1.28,
+  });
+
+  // 2. Crisp Studio-Polished Brushed Stainless Steel Cup & Lid
+  const brushedStainlessCupMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe6ebf2,
+    map: maps.cup.colorMap,
+    metalness: 1.0,
+    roughness: 0.16,
+    roughnessMap: maps.cup.roughnessMap,
+    bumpMap: maps.cup.bumpMap,
+    bumpScale: 0.0038,
+    clearcoat: 0.12,
+    clearcoatRoughness: 0.14,
     envMapIntensity: 1.38,
   });
 
-  // 2. Anisotropic Brushed Stainless Steel Cup & Lid
-  const brushedStainlessCupMat = new THREE.MeshPhysicalMaterial({
-    color: 0xdce2ec,
-    map: maps.cup.colorMap,
-    metalness: 0.96,
-    roughness: 0.27,
-    roughnessMap: maps.cup.roughnessMap,
-    bumpMap: maps.cup.bumpMap,
-    bumpScale: 0.0028,
-    anisotropy: 0.58,
-    clearcoat: 0.04,
+  // 3. Machined Satin Chrome & Hardware (Bail, Rim, Hex Fittings, Screw Pin)
+  const polishedChromeMat = new THREE.MeshPhysicalMaterial({
+    color: 0xeef2f7,
+    metalness: 1.0,
+    roughness: 0.09,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.08,
     envMapIntensity: 1.42,
   });
 
-  // 3. Machined Satin Chrome & Hardware (Bail, Collar Rim, Hex Fittings)
-  const polishedChromeMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd5dce6,
-    map: maps.grip.colorMap,
-    metalness: 0.98,
-    roughness: 0.18,
-    roughnessMap: maps.grip.roughnessMap,
-    bumpMap: maps.grip.bumpMap,
-    bumpScale: 0.002,
-    anisotropy: 0.45,
-    clearcoat: 0.1,
-    envMapIntensity: 1.35,
-  });
-
-  // 3b. Warm Champagne-Nickel Knurled Collar & Flutes
+  // 3b. Warm Champagne-Nickel Knurled Retaining Collar
   const flutedNickelMat = new THREE.MeshPhysicalMaterial({
-    color: 0xcfcac0,
+    color: 0xd4cfc4,
     map: maps.grip.colorMap,
-    metalness: 0.95,
-    roughness: 0.22,
+    metalness: 1.0,
+    roughness: 0.16,
     roughnessMap: maps.grip.roughnessMap,
-    anisotropy: 0.5,
-    envMapIntensity: 1.35,
+    envMapIntensity: 1.36,
   });
 
-  const flutedValleyMat = new THREE.MeshStandardMaterial({
-    color: 0x3b414c,
-    metalness: 0.88,
-    roughness: 0.4,
-    envMapIntensity: 1.0,
+  const flutedValleyMat = new THREE.MeshPhysicalMaterial({
+    color: 0x7b7972,
+    metalness: 0.96,
+    roughness: 0.28,
+    envMapIntensity: 1.15,
   });
 
-  // 4. Smoked Dark Gunmetal Trigger & Regulator Knobs
+  // 4. Smoked Dark Gunmetal Trigger & Regulator Knobs (high metalness catches rim highlights)
   const darkGunmetalMat = new THREE.MeshPhysicalMaterial({
-    color: 0x2b303a,
-    metalness: 0.95,
-    roughness: 0.22,
+    color: 0x5c6473,
+    metalness: 1.0,
+    roughness: 0.17,
     roughnessMap: maps.grip.roughnessMap,
     bumpMap: maps.grip.bumpMap,
-    bumpScale: 0.002,
-    anisotropy: 0.45,
-    clearcoat: 0.15,
-    clearcoatRoughness: 0.14,
-    envMapIntensity: 1.45,
+    bumpScale: 0.0022,
+    clearcoat: 0.22,
+    clearcoatRoughness: 0.1,
+    envMapIntensity: 1.48,
   });
 
   // 5. Satin Machined Champagne-Brass Nozzle Tip & Twin Horns
   const machinedBrassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd4b56a,
+    color: 0xcab580,
     map: maps.grip.colorMap,
-    metalness: 0.94,
-    roughness: 0.22,
+    metalness: 1.0,
+    roughness: 0.18,
     roughnessMap: maps.grip.roughnessMap,
     bumpMap: maps.grip.bumpMap,
-    bumpScale: 0.0022,
-    anisotropy: 0.5,
-    clearcoat: 0.06,
-    envMapIntensity: 1.5,
+    bumpScale: 0.0025,
+    clearcoat: 0.08,
+    envMapIntensity: 1.36,
   });
 
-  // 6. Dark Anodized Orifices & Braided Metal/Dark Pneumatic Hose
+  // 6. Dark Anodized Orifices & Steel-Braided Pneumatic Hose
   const darkOrificeMat = new THREE.MeshStandardMaterial({
-    color: 0x0f131b,
-    metalness: 0.5,
-    roughness: 0.5,
+    color: 0x10141c,
+    metalness: 0.45,
+    roughness: 0.55,
     envMapIntensity: 0.7,
   });
 
   const pneumaticHoseMat = new THREE.MeshPhysicalMaterial({
-    color: 0x303744,
+    color: 0x454d5c,
     map: maps.cup.colorMap,
-    metalness: 0.62,
-    roughness: 0.36,
+    metalness: 0.86,
+    roughness: 0.3,
     bumpMap: maps.cup.bumpMap,
-    bumpScale: 0.012,
-    clearcoat: 0.15,
+    bumpScale: 0.01,
+    clearcoat: 0.16,
     envMapIntensity: 1.25,
   });
 
@@ -354,7 +396,7 @@ function createHvlpSprayGun(maps) {
   gunRoot.add(bodyGroup);
 
   const barrel = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.115, 0.115, 0.92, 40),
+    new THREE.CylinderGeometry(0.115, 0.115, 0.92, 96),
     brushedAluminumMat
   );
   barrel.rotation.z = Math.PI / 2;
@@ -362,7 +404,7 @@ function createHvlpSprayGun(maps) {
   bodyGroup.add(barrel);
 
   const headBoss = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.145, 0.132, 0.24, 40),
+    new THREE.CylinderGeometry(0.145, 0.132, 0.24, 96),
     brushedAluminumMat
   );
   headBoss.rotation.z = Math.PI / 2;
@@ -370,7 +412,7 @@ function createHvlpSprayGun(maps) {
   bodyGroup.add(headBoss);
 
   const feedBoss = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.105, 0.125, 0.3, 32),
+    new THREE.CylinderGeometry(0.105, 0.125, 0.3, 64),
     brushedAluminumMat
   );
   feedBoss.position.set(0.28, 0.36, 0);
@@ -392,73 +434,82 @@ function createHvlpSprayGun(maps) {
   frameBridgeShape.lineTo(-0.42, 0.22);
   frameBridgeShape.closePath();
 
-  const frameBridge = new THREE.Mesh(
+  const frameBridgeGeo = sculptExtrudedGripGeometry(
     new THREE.ExtrudeGeometry(frameBridgeShape, {
       depth: 0.15,
+      curveSegments: 24,
       bevelEnabled: true,
       bevelThickness: 0.018,
       bevelSize: 0.015,
-      bevelSegments: 4,
+      bevelSegments: 6,
     }),
-    brushedAluminumMat
+    0.012
   );
+  const frameBridge = new THREE.Mesh(frameBridgeGeo, brushedAluminumMat);
   frameBridge.position.set(0, 0, -0.075);
   bodyGroup.add(frameBridge);
 
-  // 2. CHROME RETAINING COLLAR & BRASS HVLP NOZZLE TIP
+  // 2. CHAMPAGNE-NICKEL FLUTED COLLAR & SATIN BRASS HVLP NOZZLE
   const nozzleGroup = new THREE.Group();
   nozzleGroup.position.set(0.58, 0.18, 0);
   bodyGroup.add(nozzleGroup);
 
   const retainingRing = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.162, 0.162, 0.168, 44),
+    new THREE.CylinderGeometry(0.165, 0.165, 0.168, 96),
     flutedValleyMat
   );
   retainingRing.rotation.z = Math.PI / 2;
   retainingRing.position.set(0.06, 0, 0);
   nozzleGroup.add(retainingRing);
 
-  for (let i = 0; i < 20; i++) {
-    const angle = (i / 20) * Math.PI * 2;
+  for (let i = 0; i < 28; i++) {
+    const angle = (i / 28) * Math.PI * 2;
     const flute = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.014, 0.014, 0.145, 10),
+      new THREE.CylinderGeometry(0.014, 0.014, 0.148, 12),
       flutedNickelMat
     );
     flute.rotation.z = Math.PI / 2;
-    flute.position.set(0.06, Math.cos(angle) * 0.168, Math.sin(angle) * 0.168);
+    flute.position.set(0.06, Math.cos(angle) * 0.169, Math.sin(angle) * 0.169);
     nozzleGroup.add(flute);
   }
 
+  const retainingChamferProfile = [
+    new THREE.Vector2(0.172, 0.0),
+    new THREE.Vector2(0.168, 0.014),
+    new THREE.Vector2(0.15, 0.03),
+    new THREE.Vector2(0.146, 0.032),
+  ];
   const retainingRimFront = new THREE.Mesh(
-    new THREE.TorusGeometry(0.164, 0.01, 12, 40),
+    new THREE.LatheGeometry(retainingChamferProfile, 96),
     flutedNickelMat
   );
-  retainingRimFront.rotation.y = Math.PI / 2;
-  retainingRimFront.position.set(0.135, 0, 0);
+  retainingRimFront.rotation.z = -Math.PI / 2;
+  retainingRimFront.position.set(0.128, 0, 0);
   nozzleGroup.add(retainingRimFront);
 
   const capSeam = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.152, 0.152, 0.02, 36),
-    darkGunmetalMat
+    new THREE.CylinderGeometry(0.149, 0.149, 0.012, 96),
+    flutedValleyMat
   );
   capSeam.rotation.z = Math.PI / 2;
-  capSeam.position.set(0.135, 0, 0);
+  capSeam.position.set(0.142, 0, 0);
   nozzleGroup.add(capSeam);
 
   // Ordered bottom-to-top so LatheGeometry normals face cleanly outward
   const capPoints = [
-    new THREE.Vector2(0.148, 0.0),
-    new THREE.Vector2(0.145, 0.055),
-    new THREE.Vector2(0.115, 0.108),
-    new THREE.Vector2(0.055, 0.138),
-    new THREE.Vector2(0.0, 0.14),
+    new THREE.Vector2(0.146, 0.0),
+    new THREE.Vector2(0.144, 0.048),
+    new THREE.Vector2(0.12, 0.088),
+    new THREE.Vector2(0.075, 0.124),
+    new THREE.Vector2(0.048, 0.132),
+    new THREE.Vector2(0.0, 0.134),
   ];
   const brassCapDome = new THREE.Mesh(
-    new THREE.LatheGeometry(capPoints, 64),
+    new THREE.LatheGeometry(capPoints, 96),
     machinedBrassMat
   );
   brassCapDome.rotation.z = -Math.PI / 2;
-  brassCapDome.position.set(0.14, 0, 0);
+  brassCapDome.position.set(0.146, 0, 0);
   nozzleGroup.add(brassCapDome);
 
   [-1, 1].forEach((side) => {
@@ -470,17 +521,19 @@ function createHvlpSprayGun(maps) {
     horn.rotation.y = side * -0.14;
     nozzleGroup.add(horn);
 
-    const hornOrifice = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.008, 0.008, 0.02, 12),
-      darkOrificeMat
-    );
-    hornOrifice.rotation.x = Math.PI / 2;
-    hornOrifice.position.set(0.275, 0, side * 0.072);
-    nozzleGroup.add(hornOrifice);
+    [-0.012, 0.012].forEach((xOff) => {
+      const hornOrifice = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.0055, 0.0055, 0.022, 16),
+        darkOrificeMat
+      );
+      hornOrifice.rotation.x = Math.PI / 2;
+      hornOrifice.position.set(0.275 + xOff, 0, side * 0.072);
+      nozzleGroup.add(hornOrifice);
+    });
   });
 
   const fluidNozzle = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.022, 0.036, 0.09, 24),
+    new THREE.CylinderGeometry(0.022, 0.036, 0.09, 48),
     machinedBrassMat
   );
   fluidNozzle.rotation.z = -Math.PI / 2;
@@ -488,14 +541,14 @@ function createHvlpSprayGun(maps) {
   nozzleGroup.add(fluidNozzle);
 
   const nozzleTipHole = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.009, 0.009, 0.02, 12),
+    new THREE.CylinderGeometry(0.009, 0.009, 0.02, 24),
     darkOrificeMat
   );
   nozzleTipHole.rotation.z = -Math.PI / 2;
   nozzleTipHole.position.set(0.31, 0, 0);
   nozzleGroup.add(nozzleTipHole);
 
-  // 3. BRUSHED STAINLESS STEEL CUP & CHROME BAIL HARDWARE
+  // 3. BRUSHED STAINLESS STEEL CUP & SEAMLESS BEVELED LID
   const cupGroup = new THREE.Group();
   cupGroup.position.set(0.34, 0.52, 0);
   cupGroup.rotation.z = -0.34;
@@ -519,27 +572,30 @@ function createHvlpSprayGun(maps) {
   );
   cupGroup.add(cupMesh);
 
+  // Smooth high-segment Lathe lid with rounded shoulder (zero polygon facets)
+  const lidProfile = [
+    new THREE.Vector2(0.408, 0.916),
+    new THREE.Vector2(0.436, 0.922),
+    new THREE.Vector2(0.438, 0.946),
+    new THREE.Vector2(0.426, 0.964),
+    new THREE.Vector2(0.392, 0.974),
+    new THREE.Vector2(0.376, 0.994),
+    new THREE.Vector2(0.342, 1.004),
+    new THREE.Vector2(0.0, 1.008),
+  ];
   const cupLid = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.425, 0.435, 0.05, 60),
+    new THREE.LatheGeometry(lidProfile, 128),
     brushedStainlessCupMat
   );
-  cupLid.position.set(0, 0.945, 0);
   cupGroup.add(cupLid);
 
   const cupLidLip = new THREE.Mesh(
-    new THREE.TorusGeometry(0.426, 0.012, 12, 60),
+    new THREE.TorusGeometry(0.434, 0.008, 16, 128),
     polishedChromeMat
   );
   cupLidLip.rotation.x = Math.PI / 2;
-  cupLidLip.position.set(0, 0.922, 0);
+  cupLidLip.position.set(0, 0.928, 0);
   cupGroup.add(cupLidLip);
-
-  const cupLidStep = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.36, 0.39, 0.035, 60),
-    brushedStainlessCupMat
-  );
-  cupLidStep.position.set(0, 0.985, 0);
-  cupGroup.add(cupLidStep);
 
   const bailLeft = new THREE.Mesh(
     new THREE.BoxGeometry(0.05, 0.14, 0.025),
@@ -583,30 +639,32 @@ function createHvlpSprayGun(maps) {
   handleShape.quadraticCurveTo(-0.52, 0.02, -0.44, 0.04);
   handleShape.closePath();
 
-  const handleMesh = new THREE.Mesh(
+  const handleGeo = sculptExtrudedGripGeometry(
     new THREE.ExtrudeGeometry(handleShape, {
       depth: 0.14,
+      curveSegments: 32,
       bevelEnabled: true,
-      bevelThickness: 0.026,
-      bevelSize: 0.022,
-      bevelSegments: 5,
+      bevelThickness: 0.028,
+      bevelSize: 0.024,
+      bevelSegments: 10,
     }),
-    brushedAluminumMat
+    0.02
   );
+  const handleMesh = new THREE.Mesh(handleGeo, brushedAluminumMat);
   handleMesh.position.set(0, 0, -0.07);
   gunRoot.add(handleMesh);
 
-  // Stainless steel fastener pin with recessed dark chamfer & screw slot
+  // Subtle countersunk brushed stainless fastener screw (matches photo reference)
   const gripPinRecess = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.044, 0.044, 0.184, 24),
-    darkOrificeMat
+    new THREE.CylinderGeometry(0.036, 0.036, 0.214, 32),
+    flutedValleyMat
   );
   gripPinRecess.rotation.x = Math.PI / 2;
   gripPinRecess.position.set(-0.27, -0.46, 0);
   gunRoot.add(gripPinRecess);
 
   const gripPin = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.036, 0.036, 0.195, 24),
+    new THREE.CylinderGeometry(0.031, 0.031, 0.222, 32),
     polishedChromeMat
   );
   gripPin.rotation.x = Math.PI / 2;
@@ -614,10 +672,10 @@ function createHvlpSprayGun(maps) {
   gunRoot.add(gripPin);
 
   const gripPinSlot = new THREE.Mesh(
-    new THREE.BoxGeometry(0.048, 0.01, 0.2),
-    darkOrificeMat
+    new THREE.BoxGeometry(0.036, 0.005, 0.226),
+    flutedValleyMat
   );
-  gripPinSlot.rotation.z = 0.55;
+  gripPinSlot.rotation.z = 0.58;
   gripPinSlot.position.set(-0.27, -0.46, 0);
   gunRoot.add(gripPinSlot);
 
@@ -755,13 +813,12 @@ function createHvlpSprayGun(maps) {
 }
 
 function attachPhotorealStudioLights(scene) {
-  // Subtle ambient so brushed silver recesses keep deep metallic contrast
-  const ambient = new THREE.AmbientLight(0xdce3ef, 0.36);
+  // Minimal direct lighting so HDRI equirectangular studio reflections sculpt bare metal
+  const ambient = new THREE.AmbientLight(0xdce3ef, 0.16);
   scene.add(ambient);
 
-  // Crisp studio key light with soft contact shadows
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
-  keyLight.position.set(-2.8, 3.8, 5.8);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
+  keyLight.position.set(-2.8, 4.0, 5.8);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.bias = -0.0005;
@@ -773,22 +830,19 @@ function attachPhotorealStudioLights(scene) {
   keyLight.shadow.camera.bottom = -2.8;
   scene.add(keyLight);
 
-  // Balanced neutral front-right fill (brings out brass nozzle & front cup highlights cleanly)
-  const neutralFill = new THREE.DirectionalLight(0xe6ecf5, 1.05);
+  const neutralFill = new THREE.DirectionalLight(0xe6ecf5, 0.65);
   neutralFill.position.set(3.2, 1.2, 5.6);
   scene.add(neutralFill);
 
-  // Subtle cool blue rim lights strictly at rear-side edges to trace curves naturally
-  const leftBlueRim = new THREE.PointLight(0x4d7cff, 2.2, 13);
+  const leftBlueRim = new THREE.PointLight(0x4d7cff, 1.75, 13);
   leftBlueRim.position.set(-3.4, 1.8, -2.4);
   scene.add(leftBlueRim);
 
-  const rightBlueRim = new THREE.PointLight(0x4d7cff, 2.4, 13);
+  const rightBlueRim = new THREE.PointLight(0x4d7cff, 1.9, 13);
   rightBlueRim.position.set(3.4, -0.3, -2.3);
   scene.add(rightBlueRim);
 
-  // Neutral rear fill so rotated #about gun stays silver instead of blue-tinted
-  const topBackRim = new THREE.DirectionalLight(0xf1f5fa, 1.3);
+  const topBackRim = new THREE.DirectionalLight(0xf1f5fa, 0.85);
   topBackRim.position.set(0.4, 3.6, -4.4);
   scene.add(topBackRim);
 }
