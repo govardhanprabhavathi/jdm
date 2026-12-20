@@ -7,7 +7,13 @@ export function Navbar() {
 
   return (
     <>
-      {/* Negative-blend transparent header for all text & buttons (no white scroll bar) */}
+      {/* Frosted glass blur backdrop behind the header (separate z-[49] layer so mix-blend-difference stays intact) */}
+      <div
+        className="fixed top-0 inset-x-0 z-[49] h-16 sm:h-[74px] pointer-events-none bg-white/[0.04] backdrop-blur-xl backdrop-saturate-150 border-b border-slate-400/15 shadow-[0_4px_24px_rgba(5,8,23,0.06)]"
+        aria-hidden="true"
+      />
+
+      {/* Negative-blend transparent header for all text & buttons */}
       <header className="fixed top-0 inset-x-0 z-50 mix-blend-difference bg-transparent pointer-events-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
           <a
