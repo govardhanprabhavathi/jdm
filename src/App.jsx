@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Navbar } from './components/Navbar';
+import { Preloader } from './components/Preloader';
 import { SprayGun3DStage } from './components/SprayGun3DStage';
 import {
   CapabilitiesAndIndustriesSection,
@@ -35,6 +36,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#0B0F1A] flex flex-col">
+      <Preloader />
       <Navbar />
 
       <main className="flex-1">

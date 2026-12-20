@@ -392,32 +392,19 @@ export function CapabilitiesAndIndustriesSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex flex-wrap gap-1.5">
-                    {spec.tags.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className={`text-[10.5px] font-medium px-2.5 py-1 rounded-full ${
-                          isDark
-                            ? 'bg-white/12 text-white/90 border border-white/15'
-                            : 'bg-white border border-[#E4E6EF] text-[#0B0F1A]'
-                        }`}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href="#coatings"
-                    aria-label={`View ${spec.category} details`}
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                      isDark
-                        ? 'bg-white text-[#0B0F1A] hover:bg-[#DDE4FA]'
-                        : 'bg-[#0B0F1A] text-white hover:bg-[#2B44E7]'
-                    }`}
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {spec.tags.slice(0, 4).map((t) => (
+                    <span
+                      key={t}
+                      className={`text-[10.5px] font-medium px-2.5 py-1 rounded-full ${
+                        isDark
+                          ? 'bg-white/12 text-white/90 border border-white/15'
+                          : 'bg-white border border-[#E4E6EF] text-[#0B0F1A]'
+                      }`}
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
             );
