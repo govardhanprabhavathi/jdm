@@ -873,10 +873,10 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       const worldHalfW = 1.693 * aspect;
 
       if (vw < 640) {
-        // Mobile only: full-screen Hero right-side gun, bottom ~30% of body + entire pipe clipped behind white strip
-        const mobileScale = Math.min(0.70, worldHalfW * 0.72);
-        const mobileX = worldHalfW * 0.56;
-        const mobileY = -1.66 + mobileScale * 0.70;
+        // Mobile only: bold lower-right Hero gun, bottom ~30% of body + entire pipe clipped behind white strip
+        const mobileScale = Math.min(0.72, worldHalfW * 0.84);
+        const mobileX = worldHalfW * 0.62;
+        const mobileY = -1.66 + mobileScale * 0.68;
         gun.pivotWrapper.position.set(mobileX, mobileY, 0.18);
         gun.pivotWrapper.rotation.set(0.08, -2.42, 0.04);
         gun.pivotWrapper.scale.setScalar(mobileScale);

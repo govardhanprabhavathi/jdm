@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers, ShieldCheck, Sparkles } from 'lucide-react';
 import {
   ABOUT_CONTENT,
   HERO_CONTENT,
@@ -27,11 +26,19 @@ const HORIZON_PILLARS = [
   },
 ];
 
-const MILESTONE_METRICS = [
-  { badge: '4', sub: 'Liquid & spray chemistries', big: 'PU / Epoxy' },
-  { badge: '8+', sub: 'Fluoropolymer & barrier grades', big: '30–600°C' },
-  { badge: '4', sub: 'Calibrated blast media types', big: 'Sa 2.5+' },
-  { badge: '6', sub: 'Thermal metallization alloys', big: 'Zn / Al / SS' },
+const HERO_MOBILE_SPECS = [
+  { val: '11+', label: 'Process Booths' },
+  { val: '600°C', label: 'Curing Ovens' },
+  { val: '3 Units', label: 'Peenya Facility' },
+  { val: '20+', label: 'OEM Clients' },
+];
+
+const SPECIALITY_META = [
+  { metric: 'PU / Epoxy', count: '4 Chemistries', layout: 'md:col-span-6 lg:col-span-5', variant: 'navy' },
+  { metric: '30–600°C', count: '8+ Fluoropolymers', layout: 'md:col-span-6 lg:col-span-7', variant: 'cobalt' },
+  { metric: 'Sa 2.5+', count: '4 Blast Media', layout: 'md:col-span-4 lg:col-span-4', variant: 'light' },
+  { metric: 'Zn / Al / SS', count: '6 Thermal Alloys', layout: 'md:col-span-4 lg:col-span-4', variant: 'light' },
+  { metric: 'Water Transfer', count: 'Custom Finish', layout: 'md:col-span-4 lg:col-span-4', variant: 'light' },
 ];
 
 /**
@@ -63,14 +70,14 @@ export function HeroAndAboutStage() {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full flex-1 flex flex-col justify-between gap-4 sm:gap-8 max-sm:pt-3 max-sm:pb-6">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full flex-1 flex flex-col justify-between gap-3 sm:gap-8 max-sm:pt-2 max-sm:pb-5">
           {/* Top Headline + Desktop Right Engineering Copy */}
-          <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start pt-2 sm:pt-4">
+          <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start pt-1 sm:pt-4">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full lg:col-span-4 space-y-3 sm:space-y-3"
+              className="w-full lg:col-span-4 space-y-2.5 sm:space-y-3"
             >
               <div className="flex items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] tracking-[0.12em] uppercase text-[#A3B4FF]">
                 <span>[ EST. 2016 • ISO 9001:2015 ]</span>
@@ -83,8 +90,8 @@ export function HeroAndAboutStage() {
                 <br />
                 Finishing
               </h1>
-              <p className="lg:hidden text-[12.5px] min-[390px]:text-[13px] sm:text-sm text-white/75 leading-snug sm:leading-relaxed max-w-[330px] sm:max-w-xs pt-0.5 sm:pt-1">
-                Precision abrasive blasting, liquid spray painting, thermal spray, metallization &amp; fluoropolymer coatings in Peenya.
+              <p className="lg:hidden text-[12px] min-[390px]:text-[13px] sm:text-sm text-white/75 leading-snug sm:leading-relaxed max-w-[330px] sm:max-w-xs pt-0.5">
+                Abrasive blasting, liquid spray painting, thermal metallization &amp; fluoropolymer coatings across 3 units in Peenya.
               </p>
             </motion.div>
 
@@ -110,26 +117,44 @@ export function HeroAndAboutStage() {
             </motion.div>
           </div>
 
-          {/* Mobile Lower-Left Value Line & CTAs Beside Lower-Right 3D Gun */}
-          <div className="sm:hidden relative z-30 w-[52%] space-y-3 mt-auto pb-1">
-            <p className="font-display text-[10.5px] min-[390px]:text-[11px] font-semibold uppercase tracking-[0.06em] leading-snug text-white/85">
-              {HERO_CONTENT.subHeadline}
-            </p>
-            <div className="flex flex-col items-start gap-2">
-              <a
-                href="#capabilities"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap bg-white text-[#0B0F1A] text-[11px] min-[390px]:text-[12px] font-semibold px-3.5 min-[390px]:px-4 py-2.5 rounded-full shadow-md"
-              >
-                <span>Explore Capabilities</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#2B44E7] shrink-0" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap bg-[#050817]/85 backdrop-blur-md border border-white/25 text-[10px] font-mono-tech font-semibold uppercase tracking-[0.1em] text-white px-4 py-2.5 rounded-full"
-              >
-                <span>Request Quote</span>
-                <ArrowUpRight className="w-3 h-3 shrink-0" />
-              </a>
+          {/* Mobile Mid-Left 2x2 Bento Spec Grid + Lower-Left CTAs Beside Right 3D Gun */}
+          <div className="sm:hidden relative z-30 w-[47%] min-[390px]:w-[49%] flex-1 flex flex-col justify-between gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-1.5">
+              {HERO_MOBILE_SPECS.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl bg-white/[0.06] border border-white/12 backdrop-blur-md px-2.5 py-2"
+                >
+                  <div className="font-display text-[13px] font-bold text-white leading-tight">
+                    {item.val}
+                  </div>
+                  <div className="text-[9px] font-medium text-white/65 leading-tight mt-0.5">
+                    {item.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-2.5">
+              <p className="font-display text-[10px] min-[390px]:text-[11px] font-semibold uppercase tracking-[0.06em] leading-snug text-white/85">
+                {HERO_CONTENT.subHeadline}
+              </p>
+              <div className="flex flex-col items-start gap-2">
+                <a
+                  href="#capabilities"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap bg-white text-[#0B0F1A] text-[11px] min-[390px]:text-[11.5px] font-semibold px-3.5 py-2.5 rounded-full shadow-md"
+                >
+                  <span>Explore Capabilities</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#2B44E7] shrink-0" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap bg-[#050817]/85 backdrop-blur-md border border-white/25 text-[10px] font-mono-tech font-semibold uppercase tracking-[0.1em] text-white px-3.5 py-2 rounded-full"
+                >
+                  <span>Request Quote</span>
+                  <ArrowUpRight className="w-3 h-3 shrink-0" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -313,161 +338,206 @@ export function HorizonCardSection() {
 }
 
 /**
- * Section 03 (#capabilities): ISO 9001 certified header, numbered 01-04
- * expandable milestone rows, and centered Industries grid.
+ * Section 03 (#capabilities): Mobile-first Asymmetric Bento Grid for all 5 Core
+ * Specialities + Industries Bento Grid.
  */
 export function CapabilitiesAndIndustriesSection() {
-  const [expandedSpec, setExpandedSpec] = useState(1);
-
   return (
-    <section id="capabilities" className="relative z-10 bg-white py-14 sm:py-24 border-t border-[#E4E6EF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12 sm:space-y-20">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-start">
-          <div className="sm:col-span-4">
-            <div className="font-display text-2xl sm:text-4xl font-bold text-[#0B0F1A] leading-tight">
-              ISO 9001 <span className="sm:block text-[#2B44E7]">certified</span>
+    <section
+      id="capabilities"
+      className="relative z-10 bg-white py-12 sm:py-20 border-t border-[#E4E6EF]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-16">
+        {/* Section Header + Quick Pillars */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-end">
+          <div className="lg:col-span-7 space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2B44E7]">
+              <Layers className="w-3.5 h-3.5" />
+              <span>03 • Core Process Capabilities</span>
             </div>
-          </div>
-          <div className="sm:col-span-8 space-y-2.5 sm:space-y-3 max-w-2xl">
             <ScrollFillHeading
               text="We engineer every finish by enhancing corrosion resistance and extending service life."
               highlightWords={['corrosion', 'resistance', 'service']}
               tone="light"
               as="h2"
-              className="text-2xl sm:text-4xl font-semibold leading-[1.15]"
+              className="text-2xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.12]"
             />
-            <p className="text-xs sm:text-sm text-[#7C8296] leading-relaxed">
-              {WHAT_WE_DO.heading} Four integrated pillars from surface preparation to final cured delivery.
+          </div>
+          <div className="lg:col-span-5 space-y-3">
+            <p className="text-xs sm:text-sm text-[#5B617A] leading-relaxed">
+              {WHAT_WE_DO.heading} Five specialized process families engineered in clean, controlled Peenya booths.
             </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+              {WHAT_WE_DO.pillars.map((p) => (
+                <div
+                  key={p.no}
+                  className="rounded-xl bg-[#F4F6FB] border border-[#E4E6EF] px-2.5 py-2 flex items-center gap-1.5"
+                >
+                  <span className="font-mono-tech text-[10px] font-bold text-[#2B44E7]">
+                    {p.no}
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#0B0F1A] truncate">
+                    {p.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="space-y-2.5 sm:space-y-3">
-          {SPECIALITIES.slice(0, 4).map((spec, idx) => {
-            const isOpen = expandedSpec === idx;
-            const m = MILESTONE_METRICS[idx];
+        {/* 5 Core Specialities Asymmetric Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3.5 sm:gap-4">
+          {SPECIALITIES.map((spec, idx) => {
+            const meta = SPECIALITY_META[idx];
+            const isNavy = meta.variant === 'navy';
+            const isCobalt = meta.variant === 'cobalt';
+            const isDark = isNavy || isCobalt;
             return (
               <div
                 key={spec.no}
-                className={`transition-all duration-300 ${
-                  isOpen
-                    ? 'bg-[#F3F4F8] rounded-[20px] sm:rounded-[24px] p-4 sm:p-8'
-                    : 'border-t border-[#E4E6EF] py-4 sm:py-5 px-2 sm:px-4 hover:bg-[#F8F9FC] rounded-xl'
+                className={`${meta.layout} rounded-[22px] sm:rounded-[26px] p-5 sm:p-6 flex flex-col justify-between gap-5 transition-transform duration-300 hover:-translate-y-0.5 ${
+                  isNavy
+                    ? 'bg-[#080E2B] text-white shadow-xl'
+                    : isCobalt
+                      ? 'bg-gradient-to-br from-[#2B44E7] to-[#122078] text-white shadow-xl'
+                      : 'bg-[#F5F7FC] border border-[#E4E6EF] text-[#0B0F1A]'
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setExpandedSpec(idx)}
-                  className="w-full grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center text-left cursor-pointer"
-                >
-                  <div className="sm:col-span-4 flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center w-8 h-6 sm:w-9 sm:h-7 rounded-full border border-[#D4D7E3] bg-white text-[10.5px] sm:text-[11px] font-mono-tech font-semibold text-[#0B0F1A]">
-                      {spec.no}
-                    </span>
-                    {!isOpen && (
-                      <span className="text-[11px] font-medium text-[#7C8296] sm:hidden">
-                        Tap to view specs
-                      </span>
-                    )}
-                  </div>
-                  <div className="sm:col-span-8 flex items-center justify-between gap-4">
-                    <div>
-                      <div className="text-[10.5px] sm:text-[11px] font-medium text-[#7C8296]">
-                        {spec.tags.slice(0, 3).join(' • ')}
-                      </div>
-                      <div className="font-display text-base sm:text-xl font-semibold text-[#0B0F1A] mt-0.5">
-                        {spec.category}
-                      </div>
-                    </div>
-                    {!isOpen && (
-                      <span className="text-xs font-semibold text-[#2B44E7] shrink-0">
-                        Expand
-                      </span>
-                    )}
-                  </div>
-                </button>
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className={`font-mono-tech text-[10.5px] font-bold px-2.5 py-1 rounded-full ${
+                      isDark
+                        ? 'bg-white/15 text-white'
+                        : 'bg-white border border-[#E4E6EF] text-[#2B44E7]'
+                    }`}
+                  >
+                    {spec.no} • {meta.count}
+                  </span>
+                  <span
+                    className={`font-mono-tech text-[11px] font-semibold ${
+                      isDark ? 'text-[#B5C3FF]' : 'text-[#5B617A]'
+                    }`}
+                  >
+                    {meta.metric}
+                  </span>
+                </div>
 
-                {isOpen && (
-                  <div className="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
-                    <div className="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 border border-[#E4E6EF] shadow-xs flex flex-col justify-between gap-4 sm:gap-6 min-h-[120px] sm:min-h-[155px]">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B0F1A]">
-                          {m.badge}
-                        </span>
-                        <span className="text-[11px] font-mono-tech text-[#7C8296]">
-                          {spec.no} / 05
-                        </span>
-                      </div>
-                      <div className="flex items-end justify-between gap-3">
-                        <span className="w-7 h-7 rounded-full bg-[#2B44E7] text-white flex items-center justify-center shrink-0">
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </span>
-                        <span className="text-xs font-medium text-[#7C8296] text-right leading-snug">
-                          {m.sub}
-                        </span>
-                      </div>
-                    </div>
+                <div className="space-y-2">
+                  <h3 className="font-display text-lg sm:text-xl font-bold leading-snug">
+                    {spec.category}
+                  </h3>
+                  <p
+                    className={`text-xs sm:text-[13px] leading-relaxed ${
+                      isDark ? 'text-white/80' : 'text-[#5B617A]'
+                    }`}
+                  >
+                    {spec.summary}
+                  </p>
+                </div>
 
-                    <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
-                      <div className="space-y-1.5 sm:space-y-2 max-w-xl">
-                        <div className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#0B0F1A]">
-                          {m.big}
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#5B617A] leading-relaxed">
-                          {spec.summary}
-                        </p>
-                      </div>
-                      <a
-                        href="#services-carousel"
-                        className="self-start sm:self-auto shrink-0 inline-flex items-center justify-center bg-[#0B0F1A] hover:bg-[#2B44E7] text-white text-xs font-semibold px-6 py-2.5 sm:py-3 rounded-full transition-colors"
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap gap-1.5">
+                    {spec.tags.slice(0, 4).map((t) => (
+                      <span
+                        key={t}
+                        className={`text-[10.5px] font-medium px-2.5 py-1 rounded-full ${
+                          isDark
+                            ? 'bg-white/12 text-white/90 border border-white/15'
+                            : 'bg-white border border-[#E4E6EF] text-[#0B0F1A]'
+                        }`}
                       >
-                        More
-                      </a>
-                    </div>
+                        {t}
+                      </span>
+                    ))}
                   </div>
-                )}
+                  <a
+                    href="#coatings"
+                    aria-label={`View ${spec.category} details`}
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                      isDark
+                        ? 'bg-white text-[#0B0F1A] hover:bg-[#DDE4FA]'
+                        : 'bg-[#0B0F1A] text-white hover:bg-[#2B44E7]'
+                    }`}
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
             );
           })}
         </div>
 
-        <div className="relative py-6 sm:py-12 text-center space-y-6 sm:space-y-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2B44E7] mb-2 sm:mb-3">
-              Industries We Serve
+        {/* Industries Asymmetric Bento Grid (2-col on mobile, 4-col on desktop) */}
+        <div className="space-y-5 sm:space-y-6 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2B44E7] mb-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Industries We Serve</span>
+              </div>
+              <ScrollFillHeading
+                text="Aerospace Defence Pharma Automotive Textile Food"
+                highlightWords={['Aerospace', 'Defence', 'Pharma']}
+                tone="light"
+                oneWay
+                as="h3"
+                className="text-xl sm:text-3xl lg:text-[38px] font-semibold tracking-[-0.025em] leading-[1.12]"
+              />
             </div>
-            <ScrollFillHeading
-              text="Aerospace Defence Pharma Automotive Textile Food"
-              highlightWords={['Aerospace', 'Defence', 'Pharma']}
-              tone="light"
-              oneWay
-              as="h3"
-              className="text-2xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.03em] leading-[1.12]"
-            />
+            <span className="text-xs text-[#7C8296] shrink-0">
+              6 Mission-Critical Sectors
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 text-left max-w-6xl mx-auto">
-            {ABOUT_CONTENT.industries.map((ind) => (
-              <div
-                key={ind.name}
-                className="ref-card p-4 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#2B44E7]">
-                    {ind.tag}
-                  </span>
-                  <ShieldCheck className="w-4 h-4 text-[#7C8296]" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            {ABOUT_CONTENT.industries.map((ind) => {
+              const isNavy = ind.accent === 'navy';
+              const isBlue = ind.accent === 'blue';
+              const isFeatured = isNavy || isBlue;
+              return (
+                <div
+                  key={ind.name}
+                  className={`${
+                    isFeatured ? 'col-span-2 lg:col-span-2' : 'col-span-1 lg:col-span-1'
+                  } rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 flex flex-col justify-between gap-3 border ${
+                    isNavy
+                      ? 'bg-[#080E2B] text-white border-[#080E2B]'
+                      : isBlue
+                        ? 'bg-[#EEF1FA] text-[#0B0F1A] border-[#D6DDF5]'
+                        : 'bg-white text-[#0B0F1A] border-[#E4E6EF] shadow-2xs'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                        isNavy
+                          ? 'bg-white/15 text-[#A3B4FF]'
+                          : 'bg-[#EEF1FA] text-[#2B44E7]'
+                      }`}
+                    >
+                      {ind.tag}
+                    </span>
+                    <ShieldCheck
+                      className={`w-4 h-4 shrink-0 ${
+                        isNavy ? 'text-[#A3B4FF]' : 'text-[#2B44E7]'
+                      }`}
+                    />
+                  </div>
+                  <div>
+                    <h4 className="font-display text-sm sm:text-lg font-bold leading-snug">
+                      {ind.name}
+                    </h4>
+                    <p
+                      className={`text-[11px] sm:text-[13px] leading-relaxed mt-1 ${
+                        isNavy ? 'text-white/75' : 'text-[#5B617A]'
+                      }`}
+                    >
+                      {ind.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-display text-base sm:text-lg font-bold text-[#0B0F1A]">
-                    {ind.name}
-                  </h4>
-                  <p className="text-xs sm:text-[13px] text-[#7C8296] leading-relaxed mt-1">
-                    {ind.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
