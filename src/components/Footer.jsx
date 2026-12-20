@@ -93,36 +93,38 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Atmospheric White-to-Cerulean-to-Obsidian Sweep + Monumental JDM | AEROSPACE */}
-      <div className="relative w-full pt-36 sm:pt-60 pb-3 sm:pb-4 overflow-hidden select-none">
+      {/* Bottom Atmospheric Sweep (Higher Left Wave, Lower Right Wave) + Left-Aligned JDM Lockup */}
+      <div className="relative w-full pt-36 sm:pt-60 pb-4 sm:pb-6 overflow-hidden select-none">
         <div
           className="absolute inset-0 pointer-events-none"
           aria-hidden="true"
           style={{
             background: `
-              linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 12%, rgba(255, 255, 255, 0) 38%),
-              radial-gradient(62% 52% at 86% 14%, #ffffff 0%, rgba(255, 255, 255, 0.92) 42%, rgba(255, 255, 255, 0) 78%),
-              radial-gradient(56% 58% at 14% 96%, #01040c 0%, #040d21 38%, rgba(8, 28, 66, 0.65) 66%, rgba(255, 255, 255, 0) 92%),
-              radial-gradient(48% 58% at 88% 96%, #05183c 0%, #0f3d85 45%, rgba(62, 132, 212, 0.45) 76%, rgba(255, 255, 255, 0) 96%),
-              radial-gradient(66% 54% at 12% 68%, rgba(92, 152, 222, 0.88) 0%, rgba(40, 102, 186, 0.72) 44%, rgba(255, 255, 255, 0) 86%),
-              radial-gradient(62% 58% at 54% 84%, rgba(22, 74, 152, 0.92) 0%, rgba(65, 136, 214, 0.7) 48%, rgba(255, 255, 255, 0) 88%),
-              linear-gradient(194deg, #ffffff 0%, #ffffff 34%, #cfe3f9 50%, #4d8fd9 67%, #0f3673 84%, #020612 100%)
+              linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 7%, rgba(255, 255, 255, 0) 28%),
+              radial-gradient(76% 68% at 88% 26%, #ffffff 0%, rgba(255, 255, 255, 0.96) 46%, rgba(255, 255, 255, 0) 80%),
+              radial-gradient(58% 64% at 12% 94%, #01040c 0%, #040d21 38%, rgba(8, 28, 66, 0.68) 66%, rgba(255, 255, 255, 0) 92%),
+              radial-gradient(46% 36% at 86% 102%, #05183c 0%, #103f87 42%, rgba(62, 132, 212, 0.36) 72%, rgba(255, 255, 255, 0) 94%),
+              radial-gradient(66% 72% at 10% 50%, rgba(92, 152, 222, 0.92) 0%, rgba(40, 102, 186, 0.72) 42%, rgba(255, 255, 255, 0) 82%),
+              radial-gradient(58% 50% at 50% 88%, rgba(22, 74, 152, 0.9) 0%, rgba(65, 136, 214, 0.64) 46%, rgba(255, 255, 255, 0) 86%),
+              linear-gradient(206deg, #ffffff 0%, #ffffff 38%, #cbe0f7 54%, #4d8fd9 70%, #0f3673 86%, #020612 100%)
             `,
           }}
         />
 
-        {/* Monumental "JDM" + Vertical "AEROSPACE" Line Beside It */}
-        <div className="relative z-10 max-w-6xl mx-auto px-3 sm:px-8 flex items-center justify-center">
-          <div className="inline-flex items-center justify-center gap-2 sm:gap-5">
-            <span className="font-display font-extrabold tracking-[-0.055em] leading-[0.78] text-white text-[clamp(6.8rem,28vw,20.5rem)]">
+        {/* Left-Edge-Spaced Monumental "JDM" + Horizontal "Aerospace Special Process™" Top-Aligned */}
+        <div className="relative z-10 w-full px-5 sm:px-10 lg:px-14 flex items-start justify-start">
+          <div className="inline-flex items-start gap-2.5 sm:gap-5">
+            <span className="font-display font-extrabold tracking-[-0.055em] leading-[0.76] text-white text-[clamp(4.8rem,20vw,16.5rem)]">
               JDM
             </span>
-            <span
-              className="font-display font-bold uppercase text-white tracking-[0.2em] sm:tracking-[0.23em] leading-none text-[clamp(0.7rem,2.4vw,1.85rem)] border-l border-white/40 pl-2 sm:pl-4 py-1"
-              style={{ writingMode: 'vertical-rl' }}
-            >
-              Aerospace
-            </span>
+            <div className="flex flex-col leading-[1.06] pt-[1px] sm:pt-[4px] lg:pt-[6px]">
+              <span className="font-display font-bold tracking-[-0.025em] text-white text-[clamp(1.05rem,3.6vw,2.75rem)]">
+                Aerospace
+              </span>
+              <span className="font-display font-semibold uppercase tracking-[0.18em] text-white/90 text-[clamp(0.55rem,1.35vw,1.02rem)] mt-1 sm:mt-1.5">
+                Special Process™
+              </span>
+            </div>
           </div>
         </div>
       </div>
