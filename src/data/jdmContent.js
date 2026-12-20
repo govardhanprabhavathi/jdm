@@ -1,7 +1,7 @@
 export const COMPANY_META = {
   brandShort: 'JDM™',
   brandFull: 'JDM AEROSPACE SPECIAL PROCESS™',
-  sisterUnits: 'JDM Engineering Industries (Unit 1 & Unit 2)',
+  sisterUnits: 'JDM Engineering Industries (Unit 1 & Unit 2) & JDM Surface Technologies',
   established: '2016',
   certificationBadge: 'Established 2016 • ISO 9001:2015 Certified',
   certNumber: '09113448A',
@@ -10,7 +10,6 @@ export const COMPANY_META = {
   emails: ['jdmasp@gmail.com', 'jdmpaintings@gmail.com'],
   phones: [
     '+91 9036727251',
-    '+91 9036575172',
     '+91 9986211213',
     '+91 7411167410',
   ],
@@ -31,7 +30,7 @@ export const HERO_CONTENT = {
   headline: 'Advanced Surface Finishing & Protective Coating Solutions',
   subHeadline: 'Engineered for Performance. Built for Protection.',
   supportingLine:
-    'Specialized surface preparation, abrasive blasting, liquid spray painting, thermal spray, metallization, and high-performance fluoropolymer coatings from three integrated facilities in Peenya, Bengaluru.',
+    'Specialized surface preparation, abrasive blasting, liquid spray painting, thermal spray, metallization, and high-performance fluoropolymer coatings from four integrated facilities in Peenya, Bengaluru.',
   primaryCta: 'Explore Capabilities',
   secondaryCta: 'Request a Quote / Contact Us',
   industriesStrip: [
@@ -122,8 +121,8 @@ export const SPECIALITIES = [
     no: '02',
     category: 'High-Performance Coatings',
     summary:
-      'Teflon / PTFE, FEP, PFA, ETFE, PVC, Halar, Plastisol, Xylon (Xylan), Brittle Coating, Other High-Performance Fluoropolymer Coatings',
-    tags: ['PTFE / Teflon', 'FEP', 'PFA', 'ETFE', 'Halar', 'Xylon', 'Plastisol'],
+      'Teflon / PTFE, PFA, ETFE, PVC, Halar, Plastisol, Xylon (Xylan), Brittle Coating, Other High-Performance Fluoropolymer Coatings',
+    tags: ['PTFE / Teflon', 'PFA', 'ETFE', 'Halar', 'Xylon', 'Plastisol'],
     featured: true,
   },
   {
@@ -137,16 +136,8 @@ export const SPECIALITIES = [
   {
     no: '04',
     category: 'Thermal & Metallization',
-    summary: 'Thermal Spray, Metallization',
-    tags: ['Zinc', 'Copper', 'Aluminium', 'Brass', 'Stainless Steel', 'Babbit'],
-    featured: false,
-  },
-  {
-    no: '05',
-    category: 'Hydro Dipping',
-    summary:
-      'Specialized hydro dipping coating solutions for distinctive decorative and functional applications.',
-    tags: ['Water-Based Transfer', 'Decorative & Functional'],
+    summary: 'Thermal Spray, Zinc Metallization',
+    tags: ['Zinc', 'Thermal Spray'],
     featured: false,
   },
 ];
@@ -186,12 +177,6 @@ export const WHAT_WE_DO = {
 
 export const SPECIAL_COATINGS = [
   {
-    type: 'Hydro Dipping',
-    category: 'Decorative / Functional',
-    description:
-      'A coating process capable of producing distinctive decorative effects using water-based dipping techniques.',
-  },
-  {
     type: 'Teflon / PTFE',
     category: 'Fluoropolymer',
     description:
@@ -202,12 +187,6 @@ export const SPECIAL_COATINGS = [
     category: 'Chemical Barrier',
     description:
       'A high-performance coating designed for resistance against chemicals, corrosion, impact and temperature variations.',
-  },
-  {
-    type: 'FEP',
-    category: 'Fluoropolymer',
-    description:
-      'A non-stick and non-wetting fluoropolymer coating with excellent release properties.',
   },
   {
     type: 'PTFE',
@@ -248,15 +227,8 @@ export const BLASTING_AND_METALLIZATION = {
     'Shot Blasting',
   ],
   metallizationIntro:
-    'Metallization: A thermal spray coating process used to apply metal onto product surfaces.',
-  metallizationTypes: [
-    'Zinc',
-    'Copper',
-    'Aluminium',
-    'Brass',
-    'Stainless Steel',
-    'Babbit',
-  ],
+    'Metallization: A thermal spray coating process used to apply Zinc onto product surfaces.',
+  metallizationTypes: ['Zinc'],
 };
 
 export const WORKFLOW_STEPS = [
@@ -276,7 +248,7 @@ export const WORKFLOW_STEPS = [
     step: '03',
     stage: 'Coating / Thermal Spray',
     summary:
-      'Precision application of spray paint, fluoropolymer coating, hydro dipping, or thermal spray metallization.',
+      'Precision application of spray paint, fluoropolymer coating, or thermal spray metallization.',
   },
   {
     step: '04',
@@ -387,6 +359,12 @@ export const UNITS = [
     address:
       '#16/5, Mariyappa Complex, Peenya 3rd Stage, Rajgopal Nagar Main Road, Bangalore - 560058.',
   },
+  {
+    unit: 'UNIT 4',
+    entity: 'JDM Surface Technologies',
+    badge: 'Surface Finishing Unit',
+    address: 'Peenya Industrial Area, Bangalore - 560058.',
+  },
 ];
 
 export const LOCATION_ADVANTAGES = [
@@ -403,7 +381,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Spray Painting', href: '#capabilities' },
       { label: 'Fluoropolymers', href: '#coatings' },
       { label: 'Blasting & Thermal', href: '#blasting' },
-      { label: 'Hydro Dipping', href: '#coatings' },
+      { label: 'Zinc Metallization', href: '#blasting' },
     ],
   },
   {
@@ -430,7 +408,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Unit 3 • Special Process', href: '#contact' },
       { label: 'Unit 2 • Engg. Ind.', href: '#contact' },
       { label: 'Unit 1 • Engg. Ind.', href: '#contact' },
-      { label: 'Peenya, Bengaluru', href: '#contact' },
+      { label: 'JDM Surface Technologies', href: '#contact' },
     ],
   },
 ];

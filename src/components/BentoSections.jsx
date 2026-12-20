@@ -38,7 +38,6 @@ const COATING_CATEGORIES = [
   'Thick-Film',
   'Pharma & Food',
   'Dip Coating',
-  'Decorative / Functional',
 ];
 
 const FACILITY_CATEGORY_ACCENTS = {
@@ -209,8 +208,8 @@ export function BentoSections() {
               </div>
             </div>
 
-            {/* 2-Col Mobile / 4-Col Desktop Coating Bento Tiles */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            {/* 2-Col Mobile / 3-Col Desktop Coating Bento Tiles */}
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
               {filteredCoatings.map((item) => (
                 <div
                   key={item.type}
@@ -338,14 +337,19 @@ export function BentoSections() {
                 <p className="text-xs sm:text-sm text-[#5B617A] leading-relaxed">
                   {BLASTING_AND_METALLIZATION.metallizationIntro}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {BLASTING_AND_METALLIZATION.metallizationTypes.map((metal) => (
                     <div
                       key={metal}
-                      className="flex items-center gap-2 bg-[#F4F6FB] border border-[#E4E6EF] px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold text-[#0B0F1A]"
+                      className="flex items-center justify-between gap-2 bg-[#F4F6FB] border border-[#E4E6EF] px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[#0B0F1A]"
                     >
-                      <Flame className="w-3.5 h-3.5 text-[#2B44E7] shrink-0" />
-                      <span>{metal}</span>
+                      <span className="inline-flex items-center gap-2">
+                        <Flame className="w-4 h-4 text-[#2B44E7] shrink-0" />
+                        <span>{metal}</span>
+                      </span>
+                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#2B44E7] bg-[#EEF1FA] px-2.5 py-1 rounded-full">
+                        Thermal Spray Process
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -423,7 +427,7 @@ export function BentoSections() {
                   Leadership &amp; Engineering Team
                 </div>
                 <p className="text-xs sm:text-sm text-white/70">
-                  Experienced plant leadership driving repeatability across all three Peenya units.
+                  Experienced plant leadership driving repeatability across all four Peenya units.
                 </p>
               </div>
               <div className="lg:col-span-7">
@@ -704,7 +708,7 @@ export function BentoSections() {
         </div>
 
         {/* ================================================================= */}
-        {/* SECTION 07 • CONTACT & 3 PEENYA UNITS (Light Blend to Footer)     */}
+        {/* SECTION 07 • CONTACT & 4 PEENYA UNITS (Light Blend to Footer)     */}
         {/* ================================================================= */}
         <div
           id="contact"
@@ -712,13 +716,13 @@ export function BentoSections() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
-              {/* Left Side: Heading, 3 Units Bento & Direct Contact */}
+              {/* Left Side: Heading, 4 Units Bento & Direct Contact */}
               <div className="lg:col-span-6 space-y-5 sm:space-y-6">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2B44E7]">
                   09 • Contact &amp; Locations
                 </div>
                 <ScrollFillHeading
-                  text="Three Units. One Capability. Submit Your Request"
+                  text="Four Units. One Capability. Submit Your Request"
                   highlightWords={['One', 'Capability.', 'Request']}
                   tone="light"
                   oneWay
@@ -726,10 +730,10 @@ export function BentoSections() {
                   className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] leading-[1.1]"
                 />
                 <p className="text-xs sm:text-[15px] text-[#5B617A] leading-relaxed max-w-lg">
-                  Integrated surface preparation, coating, and thermal curing from three Peenya Industrial Area facilities.
+                  Integrated surface preparation, coating, and thermal curing from four Peenya Industrial Area facilities.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                   {UNITS.map((u, idx) => (
                     <div
                       key={u.unit}
@@ -785,7 +789,7 @@ export function BentoSections() {
                       </a>
                     ))}
                   </div>
-                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-x-4 font-mono-tech text-[11px]">
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono-tech text-[11px]">
                     {COMPANY_META.phones.map((phone) => (
                       <a
                         key={phone}
@@ -871,8 +875,8 @@ export function BentoSections() {
                         <option>Fluoropolymer / PTFE Coating</option>
                         <option>PU / Epoxy / Liquid Spray Painting</option>
                         <option>Abrasive Blasting (Glass Bead / Grit / Shot)</option>
-                        <option>Thermal Spray &amp; Metallization</option>
-                        <option>Hydro Dipping / Specialized Coatings</option>
+                        <option>Thermal Spray &amp; Zinc Metallization</option>
+                        <option>Custom Coating / General Inquiry</option>
                       </select>
 
                       <textarea

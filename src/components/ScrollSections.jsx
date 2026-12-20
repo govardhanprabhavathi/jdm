@@ -20,7 +20,7 @@ const HORIZON_PILLARS = [
   },
   {
     value: '600°C',
-    caption: 'ovens & 3 units',
+    caption: 'ovens & 4 units',
     href: '#facilities',
   },
 ];
@@ -28,16 +28,15 @@ const HORIZON_PILLARS = [
 const HERO_MOBILE_SPECS = [
   { val: '11+', label: 'Process Booths' },
   { val: '600°C', label: 'Curing Ovens' },
-  { val: '3 Units', label: 'Peenya Facility' },
+  { val: '4 Units', label: 'Peenya Facility' },
   { val: '20+', label: 'OEM Clients' },
 ];
 
 const SPECIALITY_META = [
   { metric: 'PU / Epoxy', count: '4 Chemistries', layout: 'md:col-span-6 lg:col-span-5', variant: 'navy' },
-  { metric: '30–600°C', count: '8+ Fluoropolymers', layout: 'md:col-span-6 lg:col-span-7', variant: 'cobalt' },
-  { metric: 'Sa 2.5+', count: '4 Blast Media', layout: 'md:col-span-4 lg:col-span-4', variant: 'light' },
-  { metric: 'Zn / Al / SS', count: '6 Thermal Alloys', layout: 'md:col-span-4 lg:col-span-4', variant: 'light' },
-  { metric: 'Water Transfer', count: 'Custom Finish', layout: 'md:col-span-4 lg:col-span-4', variant: 'light' },
+  { metric: '30–600°C', count: 'Fluoropolymers', layout: 'md:col-span-6 lg:col-span-7', variant: 'cobalt' },
+  { metric: 'Sa 2.5+', count: '4 Blast Media', layout: 'md:col-span-3 lg:col-span-6', variant: 'light' },
+  { metric: 'Zn', count: 'Zinc Metallization', layout: 'md:col-span-3 lg:col-span-6', variant: 'light' },
 ];
 
 /**
@@ -82,7 +81,7 @@ export function HeroAndAboutStage() {
                 Finishing
               </h1>
               <p className="lg:hidden text-[11px] min-[390px]:text-[12px] sm:text-sm text-white/85 leading-snug sm:leading-relaxed max-w-[300px] sm:max-w-xs pt-0.5">
-                Abrasive blasting, liquid spray painting, thermal metallization &amp; fluoropolymer coatings across 3 units in Peenya.
+                Abrasive blasting, liquid spray painting, thermal metallization &amp; fluoropolymer coatings across 4 units in Peenya.
               </p>
             </div>
 
@@ -296,7 +295,7 @@ export function HorizonCardSection() {
 }
 
 /**
- * Section 03 (#capabilities): Mobile-first Asymmetric Bento Grid for all 5 Core
+ * Section 03 (#capabilities): Mobile-first Asymmetric Bento Grid for all 4 Core
  * Specialities + Industries Bento Grid.
  */
 export function CapabilitiesAndIndustriesSection() {
@@ -323,7 +322,7 @@ export function CapabilitiesAndIndustriesSection() {
           </div>
           <div className="lg:col-span-5 space-y-3">
             <p className="text-xs sm:text-sm text-[#5B617A] leading-relaxed">
-              {WHAT_WE_DO.heading} Five specialized process families engineered in clean, controlled Peenya booths.
+              {WHAT_WE_DO.heading} Four specialized process families engineered in clean, controlled Peenya booths.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
               {WHAT_WE_DO.pillars.map((p) => (
