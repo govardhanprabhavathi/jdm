@@ -8,6 +8,7 @@ export const COMPANY_META = {
   certBody: 'Integral Certification Ltd.',
   locationShort: 'Peenya Industrial Area, Bengaluru - 560058, Karnataka, India',
   emails: ['jdmasp@gmail.com', 'jdmpaintings@gmail.com'],
+  whatsapp: '919036727251',
   phones: [
     '+91 9036727251',
     '+91 9986211213',

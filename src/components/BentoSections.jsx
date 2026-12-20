@@ -57,8 +57,22 @@ export function BentoSections() {
   });
   const [submitted, setSubmitted] = useState(false);
 
+  const buildWhatsAppUrl = () => {
+    const lines = [
+      'Hello JDM Aerospace Special Process Team,',
+      '',
+      `Name: ${formState.name.trim()}`,
+      `Email: ${formState.email.trim()}`,
+      `Process / Service: ${formState.service}`,
+      `Details / Query: ${formState.message.trim() || 'Requesting callback / quote'}`,
+    ];
+    return `https://wa.me/${COMPANY_META.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    const url = buildWhatsAppUrl();
+    window.open(url, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
@@ -817,25 +831,31 @@ export function BentoSections() {
                         <Check className="w-6 h-6" />
                       </div>
                       <h3 className="font-display text-2xl font-bold">
-                        Request Prepared
+                        Redirecting to WhatsApp
                       </h3>
                       <p className="text-sm text-[#5B617A] max-w-sm mx-auto">
-                        Thank you, {formState.name || 'Partner'}. You can also write directly to{' '}
-                        <a
-                          href={`mailto:${COMPANY_META.emails[0]}`}
-                          className="text-[#2B44E7] font-semibold underline"
-                        >
-                          {COMPANY_META.emails[0]}
-                        </a>
-                        .
+                        Thank you, {formState.name || 'Partner'}. Your inquiry details for{' '}
+                        <span className="font-semibold text-[#0B0F1A]">{formState.service}</span>{' '}
+                        are ready to send on WhatsApp (+91 90367 27251).
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => setSubmitted(false)}
-                        className="bg-[#0B0F1A] text-white text-xs font-semibold px-6 py-2.5 rounded-full cursor-pointer"
-                      >
-                        New Request
-                      </button>
+                      <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+                        <a
+                          href={buildWhatsAppUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1FB858] text-[#051B0D] text-xs font-bold px-6 py-2.5 rounded-full transition-colors"
+                        >
+                          <span>Open WhatsApp Chat</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setSubmitted(false)}
+                          className="bg-[#0B0F1A] text-white text-xs font-semibold px-6 py-2.5 rounded-full cursor-pointer"
+                        >
+                          Edit Request
+                        </button>
+                      </div>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
@@ -898,7 +918,7 @@ export function BentoSections() {
                         type="submit"
                         className="w-full rounded-full bg-[#0B0F1A] hover:bg-[#2B44E7] text-white text-sm font-semibold py-3.5 transition-colors cursor-pointer"
                       >
-                        Leave a request
+                        Send via WhatsApp
                       </button>
                     </form>
                   )}
