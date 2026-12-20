@@ -496,43 +496,47 @@ export function BentoSections() {
 
           {/* Facilities (11 Units/Booths) & QC Equipment (13 Instruments) Bento */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-            <div className="lg:col-span-7 rounded-[24px] bg-white/[0.06] border border-white/12 p-4 sm:p-7 space-y-4">
+            <div className="lg:col-span-7 rounded-[20px] sm:rounded-[24px] bg-white/[0.06] border border-white/12 p-3.5 sm:p-7 space-y-3 sm:space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#8EA4FF]">
+                  <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-wider text-[#8EA4FF]">
                     07 • Infrastructure
                   </div>
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                  <h3 className="font-display text-base sm:text-xl font-bold text-white">
                     Production Facilities (11 Units &amp; Booths)
                   </h3>
                 </div>
-                <span className="font-mono-tech text-[10.5px] bg-[#2B44E7]/30 border border-[#8EA4FF]/30 text-[#DDE4FA] px-2.5 py-1 rounded-full">
+                <span className="font-mono-tech text-[9.5px] sm:text-[10.5px] bg-[#2B44E7]/30 border border-[#8EA4FF]/30 text-[#DDE4FA] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
                   5 Ton Crane • 600°C Ovens
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
                 {PRODUCTION_FACILITIES.map((fac, idx) => {
                   const badgeTone =
                     FACILITY_CATEGORY_ACCENTS[fac.category] ||
                     'bg-white/10 text-white/70 border-white/15';
-                  const spanWide = idx === 3 || idx === 8 ? 'col-span-2 sm:col-span-1' : '';
+                  const isWideMobile = idx === 8;
                   return (
                     <div
                       key={fac.no}
-                      className={`${spanWide} rounded-xl bg-white/[0.06] border border-white/10 p-3 flex flex-col justify-between gap-2`}
+                      className={`${
+                        isWideMobile
+                          ? 'col-span-2 sm:col-span-1 max-sm:flex-row max-sm:items-center max-sm:justify-between'
+                          : ''
+                      } rounded-lg sm:rounded-xl bg-white/[0.06] border border-white/10 p-2 sm:p-3 flex flex-col justify-between gap-1 sm:gap-2`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-mono-tech text-[10px] font-bold text-[#8EA4FF]">
+                        <span className="font-mono-tech text-[9.5px] sm:text-[10px] font-bold text-[#8EA4FF]">
                           {fac.no}
                         </span>
                         <span
-                          className={`text-[9.5px] font-semibold px-2 py-0.5 rounded-full border ${badgeTone}`}
+                          className={`text-[8.5px] sm:text-[9.5px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full border ${badgeTone}`}
                         >
                           {fac.category}
                         </span>
                       </div>
-                      <div className="text-xs font-semibold text-white leading-snug">
+                      <div className="text-[11px] sm:text-xs font-semibold text-white leading-tight sm:leading-snug">
                         {fac.name}
                       </div>
                     </div>
