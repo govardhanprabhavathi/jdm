@@ -521,7 +521,7 @@ export function BentoSections() {
                   </h3>
                 </div>
                 <span className="font-mono-tech text-[9.5px] sm:text-[10.5px] bg-[#2B44E7]/30 border border-[#8EA4FF]/30 text-[#DDE4FA] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
-                  5 Ton Crane • 600°C Ovens
+                  5 Ton Crane • 400°C Ovens
                 </span>
               </div>
 

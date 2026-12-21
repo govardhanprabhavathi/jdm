@@ -268,7 +268,7 @@ export const PRODUCTION_FACILITIES = [
   { no: '01', name: 'Spray Painting Booth', category: 'Booth' },
   { no: '02', name: 'Grit Blasting Booth', category: 'Preparation' },
   { no: '03', name: 'Glass Bead Blasting Booth', category: 'Preparation' },
-  { no: '04', name: 'Drying Oven Booth (30°C – 600°C)', category: 'Thermal' },
+  { no: '04', name: 'Drying Oven Booth (300°C – 400°C)', category: 'Thermal' },
   { no: '05', name: 'Inspection Booth', category: 'QC' },
   { no: '06', name: 'Paint Kitchen', category: 'Formulation' },
   { no: '07', name: 'Paint Lab', category: 'Testing' },

@@ -19,7 +19,7 @@ const HORIZON_PILLARS = [
     href: '#facilities',
   },
   {
-    value: '600°C',
+    value: '400°C',
     caption: 'ovens & 4 units',
     href: '#facilities',
   },
@@ -27,14 +27,14 @@ const HORIZON_PILLARS = [
 
 const HERO_MOBILE_SPECS = [
   { val: '11+', label: 'Process Booths' },
-  { val: '600°C', label: 'Curing Ovens' },
+  { val: '400°C', label: 'Curing Ovens' },
   { val: '4 Units', label: 'Peenya Facility' },
   { val: '20+', label: 'OEM Clients' },
 ];
 
 const SPECIALITY_META = [
   { metric: 'PU / Epoxy', count: '4 Chemistries', layout: 'md:col-span-6 lg:col-span-5', variant: 'navy' },
-  { metric: '30–600°C', count: 'Fluoropolymers', layout: 'md:col-span-6 lg:col-span-7', variant: 'cobalt' },
+  { metric: '300–400°C', count: 'Fluoropolymers', layout: 'md:col-span-6 lg:col-span-7', variant: 'cobalt' },
   { metric: 'Sa 2.5+', count: '4 Blast Media', layout: 'md:col-span-3 lg:col-span-6', variant: 'light' },
   { metric: 'Zn', count: 'Zinc Metallization', layout: 'md:col-span-3 lg:col-span-6', variant: 'light' },
 ];
