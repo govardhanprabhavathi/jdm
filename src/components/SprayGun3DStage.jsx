@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { JDM_LOGO_SHAPES } from '../data/jdmLogoContours';
 
 /**
  * Generates high-resolution repeating anisotropic brushed-metal albedo, bump,
  * and roughness maps so cylindrical cups and sculpted machined grips both
  * reflect crisp specular studio bands cut with ultra-fine brushed steel grain.
  */
-function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
-  const size = 1024;
+function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0, maxAnisotropy = 16) {
+  const size = 2048;
 
   const colorCanvas = document.createElement('canvas');
   colorCanvas.width = size;
@@ -51,13 +52,13 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
     rCtx.fillRect(0, y, size, h);
   }
 
-  // Dense crisp horizontal brushed steel hairlines (wrapped seamlessly across edges)
-  for (let i = 0; i < 8200; i++) {
+  // Dense crisp horizontal brushed steel hairlines (2K ultra-fine micro-grain)
+  for (let i = 0; i < 16000; i++) {
     const y = rand() * size;
     const x = rand() * size;
-    const len = 80 + rand() * 420;
+    const len = 120 + rand() * 680;
     const isLight = rand() > 0.46;
-    const alpha = 0.05 + rand() * 0.14;
+    const alpha = 0.045 + rand() * 0.13;
 
     cCtx.strokeStyle = isLight
       ? `rgba(253, 254, 255, ${alpha.toFixed(3)})`
@@ -108,7 +109,10 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(repeatX, repeatY);
-    tex.anisotropy = 8;
+    tex.anisotropy = maxAnisotropy;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
     if (isColor) {
       tex.colorSpace = THREE.SRGBColorSpace;
     }
@@ -122,10 +126,10 @@ function createBrushedTextureSet(repeatX, repeatY, seedOffset = 0) {
   };
 }
 
-function createBrushedMetalMaps() {
+function createBrushedMetalMaps(maxAnisotropy = 16) {
   return {
-    cup: createBrushedTextureSet(3.2, 2.8, 0),
-    grip: createBrushedTextureSet(1.6, 1.6, 17),
+    cup: createBrushedTextureSet(3.2, 2.8, 0, maxAnisotropy),
+    grip: createBrushedTextureSet(1.6, 1.6, 17, maxAnisotropy),
   };
 }
 
@@ -137,8 +141,8 @@ function createBrushedMetalMaps() {
  * genuine heavy stainless/aluminum contrast with zero blown-out white wash.
  */
 function createPhotorealStudioEnv(renderer) {
-  const width = 1024;
-  const height = 512;
+  const width = 1536;
+  const height = 768;
   const data = new Uint16Array(width * height * 4);
   const toHalf = THREE.DataUtils.toHalfFloat;
 
@@ -275,6 +279,229 @@ function normalizeExtrudedUVs(geometry, scale = 1.15) {
 }
 
 /**
+ * Samples radius r(y) and slope dr/dy of a LatheGeometry Vector2 profile (x=r, y=height).
+ */
+function sampleLatheProfile(profile, y) {
+  for (let i = 0; i < profile.length - 1; i++) {
+    const p0 = profile[i];
+    const p1 = profile[i + 1];
+    const minY = Math.min(p0.y, p1.y);
+    const maxY = Math.max(p0.y, p1.y);
+    if (y >= minY && y <= maxY && Math.abs(p1.y - p0.y) > 1e-5) {
+      const t = (y - p0.y) / (p1.y - p0.y);
+      return {
+        r: p0.x + t * (p1.x - p0.x),
+        slope: (p1.x - p0.x) / (p1.y - p0.y),
+      };
+    }
+  }
+  const fallback = profile[Math.min(6, profile.length - 1)];
+  return { r: fallback.x, slope: 0.1 };
+}
+
+/**
+ * Resamples long straight polygon segments so wide bars bend smoothly onto the curved tank.
+ */
+function subdivideContour2D(pts, maxStep = 0.045) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const dist = Math.hypot(dx, dy);
+    const steps = Math.max(1, Math.ceil(dist / maxStep));
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps;
+      out.push([a[0] + dx * t, a[1] + dy * t]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Splits any triangle wider than maxEdgeX in local X so broad cap faces wrap smoothly around the cup,
+ * preserving ExtrudeGeometry material groups (0 = raised face cap, 1 = milled bevel/side walls).
+ */
+function subdivideGeometryForCylinder(nonIndexedGeo, maxEdgeX = 0.022) {
+  const srcPos = nonIndexedGeo.attributes.position.array;
+  const srcNrm = nonIndexedGeo.attributes.normal.array;
+  const srcGroups =
+    nonIndexedGeo.groups && nonIndexedGeo.groups.length > 0
+      ? nonIndexedGeo.groups
+      : [{ start: 0, count: nonIndexedGeo.attributes.position.count, materialIndex: 0 }];
+
+  const allPos = [];
+  const allNrm = [];
+  const outGroups = [];
+
+  for (const grp of srcGroups) {
+    let pos = Array.from(srcPos.slice(grp.start * 3, (grp.start + grp.count) * 3));
+    let nrm = Array.from(srcNrm.slice(grp.start * 3, (grp.start + grp.count) * 3));
+
+    for (let pass = 0; pass < 3; pass++) {
+      const nextPos = [];
+      const nextNrm = [];
+      let didSplit = false;
+
+      for (let i = 0; i < pos.length; i += 9) {
+        const ax = pos[i], ay = pos[i + 1], az = pos[i + 2];
+        const bx = pos[i + 3], by = pos[i + 4], bz = pos[i + 5];
+        const cx = pos[i + 6], cy = pos[i + 7], cz = pos[i + 8];
+
+        const anx = nrm[i], any = nrm[i + 1], anz = nrm[i + 2];
+        const bnx = nrm[i + 3], bny = nrm[i + 4], bnz = nrm[i + 5];
+        const cnx = nrm[i + 6], cny = nrm[i + 7], cnz = nrm[i + 8];
+
+        const dAB = Math.abs(ax - bx);
+        const dBC = Math.abs(bx - cx);
+        const dCA = Math.abs(cx - ax);
+        const maxD = Math.max(dAB, dBC, dCA);
+
+        if (maxD <= maxEdgeX) {
+          nextPos.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+          nextNrm.push(anx, any, anz, bnx, bny, bnz, cnx, cny, cnz);
+          continue;
+        }
+
+        didSplit = true;
+        if (maxD === dAB) {
+          const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5, mz = (az + bz) * 0.5;
+          const mnx = (anx + bnx) * 0.5, mny = (any + bny) * 0.5, mnz = (anz + bnz) * 0.5;
+          nextPos.push(ax, ay, az, mx, my, mz, cx, cy, cz, mx, my, mz, bx, by, bz, cx, cy, cz);
+          nextNrm.push(anx, any, anz, mnx, mny, mnz, cnx, cny, cnz, mnx, mny, mnz, bnx, bny, bnz, cnx, cny, cnz);
+        } else if (maxD === dBC) {
+          const mx = (bx + cx) * 0.5, my = (by + cy) * 0.5, mz = (bz + cz) * 0.5;
+          const mnx = (bnx + cnx) * 0.5, mny = (bny + cny) * 0.5, mnz = (bnz + cnz) * 0.5;
+          nextPos.push(ax, ay, az, bx, by, bz, mx, my, mz, ax, ay, az, mx, my, mz, cx, cy, cz);
+          nextNrm.push(anx, any, anz, bnx, bny, bnz, mnx, mny, mnz, anx, any, anz, mnx, mny, mnz, cnx, cny, cnz);
+        } else {
+          const mx = (cx + ax) * 0.5, my = (cy + ay) * 0.5, mz = (cz + az) * 0.5;
+          const mnx = (cnx + anx) * 0.5, mny = (cny + any) * 0.5, mnz = (cnz + anz) * 0.5;
+          nextPos.push(ax, ay, az, bx, by, bz, mx, my, mz, mx, my, mz, bx, by, bz, cx, cy, cz);
+          nextNrm.push(anx, any, anz, bnx, bny, bnz, mnx, mny, mnz, mnx, mny, mnz, bnx, bny, bnz, cnx, cny, cnz);
+        }
+      }
+
+      pos = nextPos;
+      nrm = nextNrm;
+      if (!didSplit) break;
+    }
+
+    const startVert = allPos.length / 3;
+    const vertCount = pos.length / 3;
+    for (let i = 0; i < pos.length; i++) {
+      allPos.push(pos[i]);
+      allNrm.push(nrm[i]);
+    }
+    if (vertCount > 0) {
+      outGroups.push({ start: startVert, count: vertCount, materialIndex: grp.materialIndex });
+    }
+  }
+
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(allPos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(allNrm, 3));
+  const uvArr = new Float32Array((allPos.length / 3) * 2);
+  for (let i = 0, u = 0; i < allPos.length; i += 3, u += 2) {
+    uvArr[u] = allPos[i] * 0.5 + 0.5;
+    uvArr[u + 1] = allPos[i + 1] * 0.5 + 0.5;
+  }
+  out.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+  outGroups.forEach((g) => out.addGroup(g.start, g.count, g.materialIndex));
+  return out;
+}
+
+/**
+ * Builds an elevated, beveled 3D metallic JDM logo relief bent directly onto the tapered paint tank.
+ */
+function buildCurvedCupLogoGeometry(cupProfile, centerTheta, options = {}) {
+  const {
+    yCenter = 0.65,
+    halfWidth = 0.132,
+    halfHeight = 0.114,
+    depth = 0.013,
+    bevelThickness = 0.004,
+    bevelSize = 0.0022,
+  } = options;
+
+  const shapes = JDM_LOGO_SHAPES.map(({ outer, holes }) => {
+    const oPts = subdivideContour2D(outer, 0.025);
+    const shape = new THREE.Shape();
+    oPts.forEach(([x, y], idx) => {
+      if (idx === 0) shape.moveTo(x, y);
+      else shape.lineTo(x, y);
+    });
+    shape.closePath();
+
+    holes.forEach((holePts) => {
+      const hPts = subdivideContour2D(holePts, 0.025);
+      const path = new THREE.Path();
+      hPts.forEach(([x, y], idx) => {
+        if (idx === 0) path.moveTo(x, y);
+        else path.lineTo(x, y);
+      });
+      path.closePath();
+      shape.holes.push(path);
+    });
+
+    return shape;
+  });
+
+  const rawGeo = new THREE.ExtrudeGeometry(shapes, {
+    depth: 1,
+    bevelEnabled: true,
+    bevelThickness: bevelThickness / depth,
+    bevelSize: bevelSize / halfWidth,
+    bevelSegments: 5,
+    curveSegments: 14,
+  });
+
+  const nonIdx = rawGeo.index ? rawGeo.toNonIndexed() : rawGeo;
+  const subGeo = subdivideGeometryForCylinder(nonIdx, 0.016);
+  rawGeo.dispose();
+  if (nonIdx !== rawGeo) nonIdx.dispose();
+
+  const posAttr = subGeo.attributes.position;
+  const nrmAttr = subGeo.attributes.normal;
+
+  for (let i = 0; i < posAttr.count; i++) {
+    const lx = posAttr.getX(i);
+    const ly = posAttr.getY(i);
+    const lz = posAttr.getZ(i) * depth;
+
+    const wyBase = yCenter + ly * halfHeight;
+    const { r: baseR, slope } = sampleLatheProfile(cupProfile, wyBase);
+    const slopeTilt = Math.atan(slope);
+
+    // Embed back edge (-0.002) inside the cup wall for a seamless flush cast/carved base
+    const radialOffset = lz - 0.002;
+    const theta = centerTheta + (lx * halfWidth) / baseR;
+    const r = baseR + radialOffset * Math.cos(slopeTilt);
+    const wy = wyBase - radialOffset * Math.sin(slopeTilt);
+
+    posAttr.setXYZ(i, r * Math.cos(theta), wy, -r * Math.sin(theta));
+
+    const nx0 = nrmAttr.getX(i);
+    const ny0 = nrmAttr.getY(i);
+    const nz0 = nrmAttr.getZ(i);
+
+    const ny1 = ny0 * Math.cos(slopeTilt) - nz0 * Math.sin(slopeTilt);
+    const nz1 = ny0 * Math.sin(slopeTilt) + nz0 * Math.cos(slopeTilt);
+
+    const wxN = nz1 * Math.cos(theta) - nx0 * Math.sin(theta);
+    const wzN = -nz1 * Math.sin(theta) - nx0 * Math.cos(theta);
+    const len = Math.hypot(wxN, ny1, wzN) || 1;
+    nrmAttr.setXYZ(i, wxN / len, ny1 / len, wzN / len);
+  }
+
+  posAttr.needsUpdate = true;
+  nrmAttr.needsUpdate = true;
+  subGeo.computeBoundingSphere();
+  return subGeo;
+}
+
+/**
  * Builds the 3D HVLP Spray Gun with photorealistic studio stainless cup,
  * machined brushed aluminum body/grip, seamless champagne-nickel retaining collar,
  * satin brass nozzle, smoked reflective gunmetal trigger, and dark braided hose.
@@ -302,8 +529,25 @@ function createHvlpSprayGun(maps) {
     roughness: 0.22,
     roughnessMap: maps.cup.roughnessMap,
     bumpMap: maps.cup.bumpMap,
-    bumpScale: 0.004,
+    bumpScale: 0.0028,
     envMapIntensity: 1.22,
+  });
+
+  // 2b. Two-Tone CNC Machined Relief Materials: Smooth Platinum-Steel Top + Dark Milled Chamfer Walls
+  const carvedTopMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf4f7fc,
+    metalness: 0.96,
+    roughness: 0.15,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.12,
+    envMapIntensity: 1.4,
+  });
+
+  const carvedEdgeMat = new THREE.MeshPhysicalMaterial({
+    color: 0x1a2232,
+    metalness: 0.88,
+    roughness: 0.3,
+    envMapIntensity: 0.8,
   });
 
   // 3. Machined Satin Chrome & Hardware (Bail, Rim, Hex Fittings, Screw Pin)
@@ -547,12 +791,26 @@ function createHvlpSprayGun(maps) {
     new THREE.Vector2(0.405, 0.93),
   ];
   const cupMesh = new THREE.Mesh(
-    new THREE.LatheGeometry(cupProfile, 128),
+    new THREE.LatheGeometry(cupProfile, 256),
     brushedStainlessCupMat
   );
   cupGroup.add(cupMesh);
 
-  // Crisp two-step machined flat-top stainless lid (zero polygon facets, zero dome puffiness)
+  // Compact elevated 3D CNC-machined JDM logo carvings on Hero & About camera-facing sides of the tank
+  [Math.PI * 0.28, -Math.PI * 0.335].forEach((azimuth) => {
+    const logoGeo = buildCurvedCupLogoGeometry(cupProfile, azimuth, {
+      yCenter: 0.65,
+      halfWidth: 0.132,
+      halfHeight: 0.114,
+      depth: 0.013,
+      bevelThickness: 0.004,
+      bevelSize: 0.0022,
+    });
+    const logoMesh = new THREE.Mesh(logoGeo, [carvedTopMat, carvedEdgeMat]);
+    cupGroup.add(logoMesh);
+  });
+
+  // Crisp two-step machined flat-top stainless lid (256-segment ultra-smooth curve)
   const lidProfile = [
     new THREE.Vector2(0.408, 0.918),
     new THREE.Vector2(0.436, 0.922),
@@ -564,13 +822,13 @@ function createHvlpSprayGun(maps) {
     new THREE.Vector2(0.0, 1.005),
   ];
   const cupLid = new THREE.Mesh(
-    new THREE.LatheGeometry(lidProfile, 128),
+    new THREE.LatheGeometry(lidProfile, 256),
     brushedStainlessCupMat
   );
   cupGroup.add(cupLid);
 
   const cupLidLip = new THREE.Mesh(
-    new THREE.TorusGeometry(0.434, 0.008, 16, 128),
+    new THREE.TorusGeometry(0.434, 0.008, 24, 256),
     polishedChromeMat
   );
   cupLidLip.rotation.x = Math.PI / 2;
@@ -844,7 +1102,21 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       alpha: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const maxBufferDim = Math.min(4096, renderer.capabilities.maxTextureSize || 4096);
+    const computeSafeDpr = (w, h) => {
+      const baseDpr = window.devicePixelRatio || 1;
+      const vpScale = window.visualViewport?.scale || 1;
+      // Supersample at >= 2.75x (up to 4x on zoom / high-DPI) clamped to safe 4K GPU renderbuffer
+      const desired = Math.max(2.75, baseDpr * Math.max(1.5, vpScale));
+      return Math.max(
+        1,
+        Math.min(4, desired, maxBufferDim / Math.max(1, w), maxBufferDim / Math.max(1, h))
+      );
+    };
+
+    const width = container.clientWidth || window.innerWidth || 1280;
+    const height = container.clientHeight || window.innerHeight || 800;
+    renderer.setPixelRatio(computeSafeDpr(width, height));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -854,15 +1126,13 @@ export function SprayGun3DStage({ scrollProgressRef }) {
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
-
-    const width = container.clientWidth || window.innerWidth || 1280;
-    const height = container.clientHeight || window.innerHeight || 800;
     renderer.setSize(width, height, false);
 
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 40);
     camera.position.set(0, 0.05, 5.55);
 
-    const maps = createBrushedMetalMaps();
+    const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy?.() || 16);
+    const maps = createBrushedMetalMaps(maxAniso);
     const envRT = createPhotorealStudioEnv(renderer);
     const scene = new THREE.Scene();
     scene.environment = envRT.texture;
@@ -873,22 +1143,28 @@ export function SprayGun3DStage({ scrollProgressRef }) {
 
     let lastObsW = width;
     let lastObsH = height;
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = Math.max(200, Math.floor(entry.contentRect.width));
-        const h = Math.max(240, Math.floor(entry.contentRect.height));
-        if (w === lastObsW && h === lastObsH) continue;
-        lastObsW = w;
-        lastObsH = h;
-        requestAnimationFrame(() => {
-          if (disposed) return;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h, false);
-        });
-      }
+    let lastDpr = renderer.getPixelRatio();
+    const syncRendererResolution = () => {
+      if (disposed) return;
+      const w = Math.max(200, Math.floor(container.clientWidth || lastObsW));
+      const h = Math.max(240, Math.floor(container.clientHeight || lastObsH));
+      const targetDpr = computeSafeDpr(w, h);
+      if (w === lastObsW && h === lastObsH && Math.abs(targetDpr - lastDpr) < 0.05) return;
+      lastObsW = w;
+      lastObsH = h;
+      lastDpr = targetDpr;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(targetDpr);
+      renderer.setSize(w, h, false);
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      requestAnimationFrame(syncRendererResolution);
     });
     resizeObserver.observe(container);
+    window.addEventListener('resize', syncRendererResolution, { passive: true });
+    window.visualViewport?.addEventListener('resize', syncRendererResolution, { passive: true });
 
     let smoothP = Math.min(1, Math.max(0, scrollProgressRef.current || 0));
 
@@ -962,6 +1238,8 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       disposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      window.removeEventListener('resize', syncRendererResolution);
+      window.visualViewport?.removeEventListener('resize', syncRendererResolution);
       Object.values(maps).forEach((set) => {
         set.colorMap.dispose();
         set.bumpMap.dispose();
