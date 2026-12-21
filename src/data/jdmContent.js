@@ -7,6 +7,7 @@ export const COMPANY_META = {
   certNumber: '09113448A',
   certBody: 'Integral Certification Ltd.',
   locationShort: 'Peenya Industrial Area, Bengaluru - 560058, Karnataka, India',
+  website: 'https://jdmaerospace.vercel.app',
   emails: ['jdmasp@gmail.com', 'jdmpaintings@gmail.com'],
   whatsapp: '919036727251',
   phones: [

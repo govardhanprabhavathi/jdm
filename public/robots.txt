@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jdmaerospace.vercel.app/sitemap.xml
