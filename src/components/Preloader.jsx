@@ -142,17 +142,7 @@ export function Preloader() {
           'radial-gradient(88% 48% at 50% 104%, rgba(37, 99, 255, 0.72) 0%, rgba(20, 62, 205, 0.44) 32%, rgba(6, 17, 68, 0.2) 58%, rgba(0, 0, 0, 0) 82%), linear-gradient(180deg, #000000 0%, #02040d 54%, #061442 82%, #1545e8 100%)',
       }}
     >
-      {/* Subtle electric-blue radial glow behind centered logo cutout */}
-      <div
-        className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full pointer-events-none blur-3xl opacity-40"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(43, 99, 255, 0.45) 0%, rgba(15, 38, 128, 0.14) 52%, rgba(0, 0, 0, 0) 75%)',
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Centered white JDM logo cutout only — fades gently ahead of the black veil */}
+      {/* Centered pure-white JDM logo cutout only — no glow, no text */}
       <div
         className={`relative z-10 flex items-center justify-center px-6 transition-opacity duration-[550ms] ease-out ${
           fading ? 'opacity-0' : 'opacity-100'
@@ -161,7 +151,7 @@ export function Preloader() {
         <img
           src="/images/jdmlogo-white.png"
           alt="JDM Logo"
-          className="w-28 sm:w-36 h-auto object-contain drop-shadow-[0_0_32px_rgba(43,99,255,0.45)]"
+          className="w-16 sm:w-20 h-auto object-contain"
         />
       </div>
 
