@@ -54,7 +54,7 @@ export function HeroAndAboutStage() {
       {/* ================================================================= */}
       <section
         id="home"
-        className="relative bg-[#050817] text-white pt-18 sm:pt-28 pb-4 sm:pb-12 max-sm:h-[100svh] sm:min-h-[100svh] flex flex-col justify-between sm:rounded-b-[40px] overflow-hidden"
+        className="relative bg-[#050817] text-white pt-18 sm:pt-22 lg:pt-28 pb-4 sm:pb-7 lg:pb-12 h-[100svh] sm:min-h-[620px] flex flex-col justify-between sm:rounded-b-[40px] overflow-hidden"
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -65,38 +65,38 @@ export function HeroAndAboutStage() {
           aria-hidden="true"
         />
 
-        {/* Top Row: Headline (Left) + Desktop Engineering Summary (Right) */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full flex-1 flex flex-col justify-between gap-2 sm:gap-6 max-sm:pt-2 max-sm:pb-2">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start pt-1 sm:pt-4">
-            <div className="relative z-30 mix-blend-difference w-full lg:col-span-4 space-y-2 sm:space-y-3 text-white">
-              <div className="flex items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] tracking-[0.12em] uppercase text-white/90">
+        {/* Top Row: Headline (Left) + Desktop & Medium Engineering Summary (Right) */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full flex-1 flex flex-col justify-between gap-2 sm:gap-4 max-sm:pt-2 max-sm:pb-2">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 lg:gap-6 items-start pt-1 sm:pt-2 lg:pt-4">
+            <div className="relative z-30 mix-blend-difference w-full sm:col-span-5 lg:col-span-4 space-y-2 sm:space-y-2.5 lg:space-y-3 text-white">
+              <div className="flex items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[9.5px] lg:text-[10.5px] tracking-[0.12em] uppercase text-white/90">
                 <span>[ EST. 2016 • ISO 9001:2015 ]</span>
                 <span className="sm:hidden text-white/80">[ PEENYA ]</span>
               </div>
-              <h1 className="font-display text-[32px] min-[390px]:text-[36px] sm:text-[46px] lg:text-[56px] font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white">
+              <h1 className="font-display text-[32px] min-[390px]:text-[36px] sm:text-[28px] md:text-[32px] lg:text-[56px] font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white">
                 Advanced
                 <br />
                 Surface
                 <br />
                 Finishing
               </h1>
-              <p className="lg:hidden text-[11px] min-[390px]:text-[12px] sm:text-sm text-white/85 leading-snug sm:leading-relaxed max-w-[300px] sm:max-w-xs pt-0.5">
+              <p className="sm:hidden text-[11px] min-[390px]:text-[12px] text-white/85 leading-snug max-w-[300px] pt-0.5">
                 Abrasive blasting, liquid spray painting, thermal metallization &amp; fluoropolymer coatings across 4 units in Peenya.
               </p>
             </div>
 
-            {/* Center Open Stage for Tablet/Desktop Unified Floating Metallic 3D Gun */}
+            {/* Center Open Stage for Medium & Desktop Floating Metallic 3D Gun */}
             <div
-              className="hidden sm:block sm:min-h-[340px] lg:min-h-[360px] lg:col-span-4"
+              className="hidden sm:block sm:col-span-3 lg:col-span-4"
               aria-hidden="true"
             />
 
-            {/* Desktop Right Engineering Summary */}
-            <div className="hidden lg:block relative z-30 mix-blend-difference lg:col-span-4 lg:text-right space-y-3 lg:pt-6 text-white">
-              <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-white/85">
+            {/* Right Engineering Summary (Shared across Medium & Desktop) */}
+            <div className="hidden sm:block relative z-30 mix-blend-difference sm:col-span-4 lg:col-span-4 sm:text-right space-y-2 lg:space-y-3 sm:pt-2 lg:pt-6 text-white">
+              <div className="font-mono-tech text-[9.5px] lg:text-[10.5px] uppercase tracking-[0.14em] lg:tracking-[0.16em] text-white/85">
                 [ PEENYA • BENGALURU ]
               </div>
-              <p className="text-[13.5px] leading-relaxed text-white/90 max-w-sm ml-auto">
+              <p className="text-[11px] md:text-[12px] lg:text-[13.5px] leading-snug lg:leading-relaxed text-white/90 max-w-xs lg:max-w-sm ml-auto">
                 {HERO_CONTENT.supportingLine}
               </p>
             </div>
@@ -144,29 +144,26 @@ export function HeroAndAboutStage() {
           </div>
         </div>
 
-        {/* Bottom Hero Bar (All Screens): Kept left on Mobile so the 3D gun continues smoothly down to Hero bottom edge */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full pt-1.5 sm:pt-3">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-end">
-            <div className="max-sm:w-[54%] lg:col-span-5 space-y-2 sm:space-y-4">
+        {/* Bottom Hero Bar (All Screens): Shared Desktop layout at compact scale on Medium screens */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 w-full pt-1.5 sm:pt-2 lg:pt-3">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 lg:gap-6 items-end">
+            <div className="max-sm:w-[54%] sm:col-span-6 lg:col-span-5 space-y-2 sm:space-y-3 lg:space-y-4">
               <div className="relative z-30 mix-blend-difference space-y-1 text-white max-sm:max-w-[162px]">
-                <div className="hidden sm:block lg:hidden font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/85">
-                  Aerospace • Defence • Pharma • Automotive • Industrial
-                </div>
-                <p className="font-display text-[10px] min-[390px]:text-[11px] sm:text-base font-semibold uppercase tracking-[0.06em] leading-snug text-white">
+                <p className="font-display text-[10px] min-[390px]:text-[11px] sm:text-[13px] md:text-sm lg:text-base font-semibold uppercase tracking-[0.06em] leading-snug text-white">
                   {HERO_CONTENT.subHeadline}
                 </p>
               </div>
-              <div className="relative z-30 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-1.5 sm:gap-3">
+              <div className="relative z-30 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-1.5 sm:gap-2.5 lg:gap-3">
                 <a
                   href="#capabilities"
-                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-[#EEF1FA] text-[#0B0F1A] text-[11px] sm:text-sm font-semibold px-3.5 sm:px-5 py-2 sm:py-3 rounded-full transition-all shadow-md whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-[#EEF1FA] text-[#0B0F1A] text-[11px] sm:text-xs lg:text-sm font-semibold px-3.5 sm:px-4 lg:px-5 py-2 sm:py-2.5 lg:py-3 rounded-full transition-all shadow-md whitespace-nowrap"
                 >
                   <span>{HERO_CONTENT.primaryCta}</span>
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2B44E7] shrink-0" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 bg-[#050817]/90 border border-white/25 hover:border-white text-[9.5px] sm:text-[11px] font-mono-tech font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-white px-3.5 sm:px-4 py-2 sm:py-3 rounded-full transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 bg-[#050817]/90 border border-white/25 hover:border-white text-[9.5px] sm:text-[10px] lg:text-[11px] font-mono-tech font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-white px-3.5 sm:px-3.5 lg:px-4 py-2 sm:py-2.5 lg:py-3 rounded-full transition-colors whitespace-nowrap"
                 >
                   <span>Request Quote</span>
                   <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
@@ -174,10 +171,10 @@ export function HeroAndAboutStage() {
               </div>
             </div>
 
-            <div className="hidden lg:block lg:col-span-2" aria-hidden="true" />
+            <div className="hidden sm:block sm:col-span-1 lg:col-span-2" aria-hidden="true" />
 
-            <div className="hidden lg:block relative z-30 mix-blend-difference lg:col-span-5 lg:text-right text-white">
-              <div className="font-display text-[60px] font-extrabold uppercase tracking-[-0.04em] leading-[0.92] text-white select-none">
+            <div className="hidden sm:block relative z-30 mix-blend-difference sm:col-span-5 lg:col-span-5 sm:text-right text-white">
+              <div className="font-display text-[28px] md:text-[32px] lg:text-[60px] font-extrabold uppercase tracking-[-0.04em] leading-[0.92] text-white select-none">
                 Protective
                 <br />
                 Coatings
@@ -188,12 +185,12 @@ export function HeroAndAboutStage() {
       </section>
 
       {/* ================================================================= */}
-      {/* SECTION 02 • ABOUT EDITORIAL (Full-width on mobile, 56% tablet)   */}
+      {/* SECTION 02 • ABOUT EDITORIAL (Full-width on mobile, 7/12 tablet+) */}
       {/* ================================================================= */}
-      <section id="about" className="relative max-sm:z-30 bg-white pt-12 sm:pt-24 pb-16 sm:pb-20">
+      <section id="about" className="relative max-sm:z-30 bg-white pt-12 sm:pt-20 lg:pt-24 pb-16 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center sm:min-h-[440px] lg:min-h-[500px]">
-            <div className="w-full sm:w-[56%] lg:w-auto lg:col-span-7 space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 lg:gap-10 items-center sm:min-h-[440px] lg:min-h-[500px]">
+            <div className="w-full sm:col-span-7 space-y-4 sm:space-y-6">
               <div className="flex items-center justify-between gap-2 border-b border-[#E4E6EF] pb-3 sm:pb-4">
                 <span className="text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#2B44E7]">
                   {ABOUT_CONTENT.eyebrow}
@@ -219,7 +216,7 @@ export function HeroAndAboutStage() {
               </p>
             </div>
 
-            <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
+            <div className="hidden sm:block sm:col-span-5" aria-hidden="true" />
           </div>
         </div>
       </section>

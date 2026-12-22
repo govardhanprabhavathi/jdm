@@ -942,18 +942,18 @@ function createHvlpSprayGun(maps) {
 
   const pipeCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-0.39, -1.23, 0.0),
-    new THREE.Vector3(-0.42, -1.52, 0.03),
-    new THREE.Vector3(-0.56, -1.85, 0.1),
-    new THREE.Vector3(-0.88, -2.18, 0.16),
-    new THREE.Vector3(-1.35, -2.42, 0.12),
-    new THREE.Vector3(-2.1, -2.62, 0.04),
+    new THREE.Vector3(-0.42, -1.62, 0.03),
+    new THREE.Vector3(-0.52, -2.14, 0.09),
+    new THREE.Vector3(-0.74, -2.76, 0.14),
+    new THREE.Vector3(-1.12, -3.48, 0.10),
+    new THREE.Vector3(-1.72, -4.30, 0.03),
   ]);
-  const pipeGeo = new THREE.TubeGeometry(pipeCurve, 48, 0.046, 20, false);
+  const pipeGeo = new THREE.TubeGeometry(pipeCurve, 64, 0.046, 20, false);
   const pipeMesh = new THREE.Mesh(pipeGeo, pneumaticHoseMat);
   gunRoot.add(pipeMesh);
 
   for (let i = 1; i <= 7; i++) {
-    const t = i * 0.055;
+    const t = i * 0.034;
     const pt = pipeCurve.getPoint(t);
     const tangent = pipeCurve.getTangent(t);
     const ring = new THREE.Mesh(
@@ -1209,11 +1209,12 @@ export function SprayGun3DStage({ scrollProgressRef }) {
       let aboutX = 1.22;
 
       if (vw < 1024) {
-        heroScale = 0.68;
-        aboutScale = 0.66;
-        heroY = -0.44;
-        aboutY = -0.18;
-        aboutX = worldHalfW * 0.53;
+        const tMed = (vw - 640) / (1024 - 640);
+        heroScale = Math.min(THREE.MathUtils.lerp(0.86, 1.02, tMed), worldHalfW * 0.68);
+        aboutScale = Math.min(THREE.MathUtils.lerp(0.76, 0.90, tMed), worldHalfW * 0.60);
+        heroY = THREE.MathUtils.lerp(-0.34, -0.40, tMed);
+        aboutY = THREE.MathUtils.lerp(-0.08, -0.02, tMed);
+        aboutX = Math.min(1.18, worldHalfW * 0.50);
       }
 
       const posX = THREE.MathUtils.lerp(0.0, aboutX, ease);

@@ -1,0 +1,21 @@
+{
+  "name": "JDM Aerospace Special Process™",
+  "short_name": "JDM Aerospace",
+  "description": "ISO 9001:2015 Certified surface preparation, abrasive blasting, liquid spray painting, thermal spray, zinc metallization, and fluoropolymer coatings.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050817",
+  "theme_color": "#050817",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
